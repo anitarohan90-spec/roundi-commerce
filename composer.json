@@ -1,60 +1,27 @@
 {
-    "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "your-company/your-app",
+    "description": "Production ready Laravel application",
+    "keywords": ["laravel", "ecommerce", "production"],
+    "license": "proprietary",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "barryvdh/laravel-dompdf": "^3.1",
-        "blade-ui-kit/blade-heroicons": "^2.6",
-        "blade-ui-kit/blade-icons": "^1.8",
-        "filament/filament": "^3.0",
-        "filament/forms": "^3.0",
-        "filament/tables": "^3.0",
-        "guzzlehttp/guzzle": "^7.9",
-        "lab404/laravel-impersonate": "^1.7",
-        "laravel/framework": "^12.0",
-        "laravel/reverb": "^1.6",
-        "laravel/socialite": "^5.23",
-        "laravel/tinker": "^2.10.1",
-        "livewire/flux": "^2.1.1",
-        "livewire/livewire": "^3.0",
-        "livewire/volt": "^1.7.0",
-        "maatwebsite/excel": "^3.1",
-        "paypal/paypal-server-sdk": "^1.1",
-        "predis/predis": "^3.2",
-        "pxlrbt/filament-excel": "^2.5",
-        "safaricom/mpesa": "^1.0",
-        "spatie/laravel-sluggable": "^3.7",
-        "vonage/client": "^4.2"
+        "php": "^8.1|^8.2|^8.3|^8.4",
+        "laravel/framework": "^11.0",
+        "laravel/tinker": "^2.9",
+        "vonage/client": "^4.2",
+        "lcobucci/jwt": "^4.3"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.16",
-        "fakerphp/faker": "^1.23",
-        "laravel/pail": "^1.2.2",
-        "laravel/pint": "^1.18",
-        "laravel/sail": "^1.41",
-        "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.6",
-        "pestphp/pest": "^3.8",
-        "pestphp/pest-plugin-laravel": "^3.2"
+        "laravel/pint": "^1.0",
+        "phpunit/phpunit": "^10.5",
+        "fakerphp/faker": "^1.23"
     },
     "autoload": {
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        },
-        "files": [
-            "app/helpers/settings.php",
-            "app/helpers/tenant_helper.php",
-            "app/Helpers/shop_settings.php",
-            "app/Helpers/starter_kit.php",
-            "app/Helpers/AuthRedirect.php"
-
-        ]
+        }
     },
     "autoload-dev": {
         "psr-4": {
@@ -64,41 +31,21 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi",
-            "@php artisan filament:upgrade"
-        ],
-        "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+            "@php artisan package:discover --ansi"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
         "post-create-project-cmd": [
-            "@php artisan key:generate --ansi",
-            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-            "@php artisan migrate --graceful --ansi"
-        ],
-        "dev": [
-            "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"npm run dev\" --names='server,queue,vite'"
-        ],
-        "test": [
-            "@php artisan config:clear --ansi",
-            "@php artisan test"
+            "@php artisan key:generate --ansi"
         ]
-    },
-    "extra": {
-        "laravel": {
-            "dont-discover": []
-        }
     },
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "pestphp/pest-plugin": true
         }
     },
     "minimum-stability": "stable",
