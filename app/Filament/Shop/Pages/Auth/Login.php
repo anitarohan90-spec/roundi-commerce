@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Filament\Shop\Pages\Auth;
+
+use Filament\Pages\Auth\Login as BaseLogin;
+
+class Login extends BaseLogin
+{
+    // By leaving this class empty, it will inherit the default `authenticate` method
+    // from BaseLogin. This method correctly performs authentication and then
+    // returns a LoginResponse, which we will customize in the next step.
+    // You no longer need to override the authenticate() method here.
+    
+}
+
+
+
+
+
+
+

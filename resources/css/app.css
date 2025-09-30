@@ -1,0 +1,282 @@
+/* ========================================
+   1. Imports, Sources & Variants
+   ======================================== */
+
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   2. Font Definitions
+   ======================================== */
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/Outfit-VariableFont_wght.ttf') format('truetype-variations'), url('../fonts/Outfit-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ========================================
+   3. Theme & Color Customization
+   ======================================== */
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+    --color-primary: #1762A5;
+    --color-primary-hover: #13508a;
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+
+/* Dark mode theme overrides */
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+
+/* ========================================
+   4. Base Layer Styles
+   ======================================== */
+
+@layer base {
+    body {
+        font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        font-size: medium;
+        font-weight: 500;
+    }
+    *,
+     ::after,
+     ::before,
+     ::backdrop,
+     ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+
+/* ========================================
+   5. Component Overrides (Flux)
+   ======================================== */
+
+[data-flux-field]:not(ui-radio,
+ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+
+/* ========================================
+   6. Custom Animations
+   ======================================== */
+
+
+/* Wiggle Animation */
+
+
+/* @keyframes wiggle {
+    0%,
+    100% {
+        transform: rotate(-10deg);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+.animate-wiggle {
+    animation: wiggle 0.3s ease-in-out;
+} */
+
+
+/* Pop Animation */
+
+
+/* @keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.animate-pop {
+    animation: pop 0.4s ease-in-out;
+} */
+
+
+/* Marquee Animation (Refactored from original) */
+
+
+/* 
+.marquee-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll 25s linear infinite;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.animate-marquee {
+    display: inline-flex;
+    min-width: 100%;
+    animation: marquee 25s linear infinite;
+} */
+
+
+/* ========================================
+   6. Custom Animations
+   ======================================== */
+
+
+/* Wiggle Animation */
+
+@keyframes wiggle {
+    0%,
+    100% {
+        transform: rotate(-10deg);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+.animate-wiggle {
+    animation: wiggle 0.3s ease-in-out;
+}
+
+
+/* Pop Animation */
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.animate-pop {
+    animation: pop 0.4s ease-in-out;
+}
+
+
+/* Marquee Animation */
+
+.marquee-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.animate-marquee {
+    display: inline-flex;
+    min-width: 100%;
+    animation: marquee 25s linear infinite;
+}
+
+
+/* ============================
+   Fade + Slide Animations
+   ============================ */
+
+@keyframes fade-slide-up {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fade-slide-down {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+}
+
+.animate-fade-slide-up {
+    animation: fade-slide-up 0.4s ease-out;
+}
+
+.animate-fade-slide-down {
+    animation: fade-slide-down 0.3s ease-in forwards;
+}
+
+.animate-fade-in {
+    animation: fade-slide-up 0.5s ease-out;
+}
