@@ -1,15 +1,25 @@
 {
-    "name": "your-company/your-app",
+    "name": "raondi-commerce/raondi-commerce",
     "description": "Production ready Laravel application",
-    "keywords": ["laravel", "ecommerce", "production"],
+    "keywords": [
+        "laravel",
+        "ecommerce",
+        "production"
+    ],
     "license": "proprietary",
     "type": "project",
     "require": {
         "php": "^8.1|^8.2|^8.3|^8.4",
+        "filament/filament": "^3.0-stable",
+        "lab404/laravel-impersonate": "^1.7",
         "laravel/framework": "^11.0",
+        "laravel/reverb": "^1.6",
         "laravel/tinker": "^2.9",
-        "vonage/client": "^4.2",
-        "lcobucci/jwt": "^4.3"
+        "lcobucci/jwt": "^4.3",
+        "livewire/volt": "^1.0",
+        "pusher/pusher-php-server": "^7.2",
+        "spatie/laravel-sluggable": "^3.7",
+        "vonage/client": "^4.2"
     },
     "require-dev": {
         "laravel/pint": "^1.0",
@@ -31,13 +41,16 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
+            "@php artisan package:discover --ansi",
+            "@php artisan package:discover --ansi",
+            "@php artisan fix:cache-paths"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
         "post-create-project-cmd": [
-            "@php artisan key:generate --ansi"
+            "@php artisan key:generate --ansi",
+            "@php artisan fix:cache-paths"
         ]
     },
     "config": {

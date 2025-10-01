@@ -7,7 +7,7 @@ import Pusher from 'pusher-js';
 import { Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
 // ------------------------------------------------------
-// Axios setup (single import, no duplicates)
+// Axios setup
 // ------------------------------------------------------
 window._ = _;
 window.axios = axios;
@@ -18,26 +18,31 @@ const token = document.head.querySelector('meta[name="csrf-token"]');
 if (token) {
     window.axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
 } else {
-    console.error("⚠️ CSRF token not found in <meta> tag!");
+    console.error('⚠️ CSRF token not found in <meta> tag!');
 }
 
 // ------------------------------------------------------
 // Livewire error handler (fix 419 without reload loop)
 // ------------------------------------------------------
-Livewire.onError((status) => {
+Livewire.onError(status => {
     if (status === 419) {
-        console.warn("⚠️ Livewire CSRF token expired. Refreshing...");
+        console.warn('⚠️ Livewire CSRF token expired. Refreshing...');
 
         // Fetch fresh token
-        return axios.get('/csrf-token')
+        return axios
+            .get('/csrf-token')
             .then(res => {
                 const newToken = res.data.token;
-                document.head.querySelector('meta[name="csrf-token"]').setAttribute('content', newToken);
+                document
+                    .head
+                    .querySelector('meta[name="csrf-token"]')
+                    .setAttribute('content', newToken);
+
                 window.axios.defaults.headers.common['X-CSRF-TOKEN'] = newToken;
-                console.log("✅ CSRF token refreshed");
+                console.log('✅ CSRF token refreshed');
             })
             .catch(() => {
-                console.error("❌ Failed to refresh token, reloading...");
+                console.error('❌ Failed to refresh token, reloading...');
                 window.location.reload();
             });
     }
@@ -46,17 +51,16 @@ Livewire.onError((status) => {
 // ------------------------------------------------------
 // Echo / Pusher setup
 // ------------------------------------------------------
-window.Pusher = Pusher;
-
 window.Echo = new Echo({
     broadcaster: 'pusher',
     key: import.meta.env.VITE_PUSHER_APP_KEY,
-    cluster: import.meta.env.VITE_PUSHER_APP_CLUSTER ? ? 'mt1',
-    wsHost: import.meta.env.VITE_PUSHER_HOST ? ? `ws-${import.meta.env.VITE_PUSHER_APP_CLUSTER}.pusher.com`,
-    wsPort: import.meta.env.VITE_PUSHER_PORT ? ? 80,
-    wssPort: import.meta.env.VITE_PUSHER_PORT ? ? 443,
+    cluster: import.meta.env.VITE_PUSHER_APP_CLUSTER || 'mt1',
+    wsHost: import.meta.env.VITE_PUSHER_HOST ||
+        `ws-${import.meta.env.VITE_PUSHER_APP_CLUSTER}.pusher.com`,
+    wsPort: import.meta.env.VITE_PUSHER_PORT || 80,
+    wssPort: import.meta.env.VITE_PUSHER_PORT || 443,
     forceTLS: (
-        import.meta.env.VITE_PUSHER_SCHEME ? ? 'https') === 'https',
+        import.meta.env.VITE_PUSHER_SCHEME || 'https') === 'https',
     enabledTransports: ['ws', 'wss'],
 });
 
@@ -70,16 +74,17 @@ class CartChannel {
 
     listenForUpdates(tenantId, callback) {
         if (!tenantId) {
-            console.error("❌ Tenant ID is missing for cart updates!");
+            console.error('❌ Tenant ID is missing for cart updates!');
             return;
         }
 
         const channelName = `tenant.${tenantId}.cart`;
         console.log(`📡 Subscribing to ${channelName}...`);
 
-        this.echo.private(channelName)
-            .listen('.cart.updated', (eventPayload) => {
-                console.log("🛒 Cart updated event received:", eventPayload);
+        this.echo
+            .private(channelName)
+            .listen('.cart.updated', eventPayload => {
+                console.log('🛒 Cart updated event received:', eventPayload);
                 if (typeof callback === 'function') {
                     callback(eventPayload);
                 }
