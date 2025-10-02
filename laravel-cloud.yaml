@@ -1,13 +1,19 @@
 # laravel-cloud.yml
 build:
   commands:
+
+
     # 1. Install PHP dependencies
     - composer install --prefer-dist --no-dev --no-progress --no-interaction --optimize-autoloader
 
     # 2. Ensure storage + cache dirs exist
-    - mkdir -p bootstrap/cache
+
     - mkdir -p storage/framework/{cache,sessions,views}
     - mkdir -p storage/logs
+    - mkdir -p bootstrap/cache
+    - chmod -R 775 storage bootstrap/cache
+    - php artisan package:discover --ansi
+
 
     # 3. Run Laravel cleanup
     - php artisan config:clear
