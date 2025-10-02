@@ -1,19 +1,21 @@
 # laravel-cloud.yml
 build:
   commands:
-
-
     # 1. Install PHP dependencies
     - composer install --prefer-dist --no-dev --no-progress --no-interaction --optimize-autoloader
 
     # 2. Ensure storage + cache dirs exist
 
-    - mkdir -p storage/framework/{cache,sessions,views}
-    - mkdir -p storage/logs
-    - mkdir -p bootstrap/cache
-    - chmod -R 775 storage bootstrap/cache
+    # - mkdir -p storage/framework/{cache,sessions,views}
+    # - mkdir -p storage/logs
+    # - mkdir -p bootstrap/cache
+    # - chmod -R 775 storage bootstrap/cache
+    # - php artisan package:discover --ansi
     - php artisan package:discover --ansi
-
+      - php -r \"if(!is_dir('storage/framework/cache')) mkdir('storage/framework/cache', 0777, true);\""
+      - php -r \"if(!is_dir('storage/framework/sessions')) mkdir('storage/framework/sessions', 0777, true);\""
+      - php -r \"if(!is_dir('storage/framework/views')) mkdir('storage/framework/views', 0777, true);\""
+      - php -r \"if(!is_dir('bootstrap/cache')) mkdir('bootstrap/cache', 0777, true);\""
 
     # 3. Run Laravel cleanup
     - php artisan config:clear
