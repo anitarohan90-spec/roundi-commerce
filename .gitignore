@@ -1,85 +1,39 @@
-# ======================================
-# Laravel & PHP
-# ======================================
-/vendor/
-.env
-.env.*
-!.env.example
-.phpunit.result.cache
-/.phpunit.cache
-
-# Cache & compiled files
+# Laravel
+/vendor
+/node_modules
+/public/hot
+/public/storage
 /storage/*.key
 /storage/pail
-/public/storage
-/public/hot
-/public/build
-
-# Framework runtime files (keep dirs, ignore contents)
-/storage/framework/*
-!/storage/framework/cache
-!/storage/framework/sessions
-!/storage/framework/views
-
 /storage/framework/cache/*
 /storage/framework/sessions/*
 /storage/framework/views/*
-/storage/framework/testing
-/storage/framework/livewire-components.php
-
-# Bootstrap cache (keep folder)
+/storage/logs/*
 /bootstrap/cache/*
-!/bootstrap/cache/.gitignore
+!.gitignore
 
-# ======================================
-# Node / Frontend (Vite)
-# ======================================
-/node_modules/
-npm-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.vite/
-vite.config.ts.timestamp*
+# Environment files
+.env
+.env.*
+!.env.example
 
-# ======================================
-# Logs
-# ======================================
-/storage/logs/*.log
-/storage/logs/*.log.*
-*.log
+# Laravel specific
+.phpunit.result.cache
+.phpunit.cache
+.phpactor.json
 
-# ======================================
-# IDE / Editor / OS
-# ======================================
+# IDEs and editors
 /.idea
 /.vscode
 /.fleet
+
+# Nova
 /.nova
-/.zed
-.phpactor.json
-*.swp
-*.swo
-*.swn
-*.bak
-.DS_Store
-Thumbs.db
 
-# ======================================
-# Homestead / Docker
-# ======================================
-Homestead.yaml
+# Homestead
 Homestead.json
-/.docker
-/docker-compose*.yml
+Homestead.yaml
 
-# ======================================
-# Filament specific
-# ======================================
-# Ignore Filament’s published assets (rebuilt on deploy)
-public/vendor/filament
-
-# ======================================
-# Livewire specific
-# ======================================
-# Auto-discovered manifest file
-/storage/framework/livewire-components.php
+# npm & yarn logs
+npm-debug.log
+yarn-error.log

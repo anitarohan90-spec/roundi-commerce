@@ -1,0 +1,26 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-Dcu8_wQ0.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/Outfit-VariableFont_wght.ttf": {
+    "file": "assets/Outfit-VariableFont_wght-R7WDW-Gs.ttf",
+    "src": "resources/fonts/Outfit-VariableFont_wght.ttf"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-IpP2xG_P.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-Dcu8_wQ0.css"
+    ],
+    "assets": [
+      "assets/Outfit-VariableFont_wght-R7WDW-Gs.ttf"
+    ]
+  }
+}

@@ -2,21 +2,13 @@
 
 namespace App\Providers;
 
-use App\Models\Driver;
-use App\Models\Order;
-use App\Models\Customer;
-use App\Models\Shop;
-use App\Observers\DriverObserver;
-use App\Observers\OrderObserver;
-use App\Observers\CustomerObserver;
-use App\Observers\ShopObserver;
+use App\Models\{Driver, Order, Customer, Shop};
+use App\Observers\{DriverObserver, OrderObserver, CustomerObserver, ShopObserver};
 use App\Services\TenantService;
-use Illuminate\Http\Request;
-use Illuminate\Support\ServiceProvider;
 use Filament\Http\Responses\Auth\Contracts\LoginResponse as LoginResponseContract;
 use Filament\Http\Responses\Auth\LoginResponse;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\{Auth, File};
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,44 +17,58 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-
-        // Tell Filament to use your custom LoginResponse
+        // Use custom Filament login response
         $this->app->bind(LoginResponseContract::class, LoginResponse::class);
 
-        // Ensure we always get the same TenantService instance per request
+        // TenantService must be resolved as a singleton
         $this->app->singleton(TenantService::class);
     }
 
     /**
-     * Detect the current shop from the request.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return void
+     * Bootstrap any application services.
      */
     public function boot(): void
     {
-        // --- Model observers ---
+        $this->registerObservers();
+        $this->ensureCachePaths();
+
+        // Handle tenant detection after the app is booted
+        $this->app->booted(function () {
+            $tenant = app(TenantService::class);
+
+            if (Auth::check() && Auth::user()->role === 'shop_owner') {
+                $tenant->setTenant(Auth::user()->shop);
+            }
+        });
+    }
+
+    /**
+     * Register model observers.
+     */
+    protected function registerObservers(): void
+    {
         Order::observe(OrderObserver::class);
         Customer::observe(CustomerObserver::class);
         Driver::observe(DriverObserver::class);
         Shop::observe(ShopObserver::class);
-        
+    }
 
-        $viewPath = storage_path('framework/views');
+    /**
+     * Ensure required cache and storage paths exist.
+     */
+    protected function ensureCachePaths(): void
+    {
+        $paths = [
+            storage_path('framework/cache'),
+            storage_path('framework/sessions'),
+            storage_path('framework/views'),
+            base_path('bootstrap/cache'),
+        ];
 
-        if (! File::exists($viewPath)) {
-            File::makeDirectory($viewPath, 0755, true);
-        }
-
-        // --- Tenant detection ---
-        $this->app->booted(function () {
-            $tenant = app(TenantService::class);
-            // $tenant->detectFromRequest($request);
-
-            // If logged-in shop owner, attach their shop
-            if (Auth::check() && Auth::user()->role == 'shop_owner') {
-                $tenant->setTenant(Auth::user()->shop);
+        foreach ($paths as $path) {
+            if (! File::exists($path)) {
+                File::makeDirectory($path, 0755, true);
             }
-        });
+        }
     }
 }

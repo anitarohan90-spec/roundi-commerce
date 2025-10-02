@@ -1,0 +1,32 @@
+# laravel-cloud.yml
+build:
+  commands:
+    # 1. Install PHP dependencies
+    - composer install --prefer-dist --no-dev --no-progress --no-interaction --optimize-autoloader
+
+    # 2. Ensure storage + cache dirs exist
+    - mkdir -p bootstrap/cache
+    - mkdir -p storage/framework/{cache,sessions,views}
+    - mkdir -p storage/logs
+
+    # 3. Run Laravel cleanup
+    - php artisan config:clear
+    - php artisan cache:clear
+    - php artisan route:clear
+    - php artisan view:clear
+
+    # 4. Rebuild caches
+    - php artisan config:cache
+    - php artisan route:cache
+    - php artisan view:cache
+    - php artisan event:cache
+
+    # 5. Build frontend (if using Vite)
+    - npm ci --no-audit --no-fund
+    - npm run build
+
+release:
+  commands:
+    # Run migrations (safe mode)
+    - php artisan fix:cache-paths
+    - php artisan migrate --force

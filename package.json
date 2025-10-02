@@ -1,30 +1,31 @@
 {
-    "private": true,
-    "type": "module",
-    "scripts": {
-        "build": "vite build",
-        "dev": "vite"
-    },
-    "dependencies": {
-        "@tailwindcss/vite": "^4.1.11",
-        "alpinejs": "^3.15.0",
-        "autoprefixer": "^10.4.20",
-        "axios": "^1.7.4",
-        "concurrently": "^9.0.1",
-        "laravel-vite-plugin": "^2.0",
-        "lodash": "^4.17.21",
-        "tailwindcss": "^4.0.7",
-        "vite": "^7.0.4"
-    },
-    "optionalDependencies": {
-        "@rollup/rollup-linux-x64-gnu": "4.9.5",
-        "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
-        "lightningcss-linux-x64-gnu": "^1.29.1"
-    },
-    "devDependencies": {
-        "eslint": "^9.36.0",
-        "laravel-echo": "^2.2.0",
-        "prettier": "^3.6.2",
-        "pusher-js": "^8.4.0"
-    }
+  "name": "raondi-commerce",
+  "version": "1.0.0",
+  "description": "",
+  "main": "vite.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omu34/raondi-commerce.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/omu34/raondi-commerce/issues"
+  },
+  "homepage": "https://github.com/omu34/raondi-commerce#readme",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "laravel-vite-plugin": "^2.0.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.14",
+    "vite": "^7.1.8"
+  }
 }

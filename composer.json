@@ -16,6 +16,7 @@
         "laravel/reverb": "^1.6",
         "laravel/tinker": "^2.9",
         "lcobucci/jwt": "^4.3",
+        "livewire/flux": "^2.5",
         "livewire/volt": "^1.0",
         "pusher/pusher-php-server": "^7.2",
         "spatie/laravel-sluggable": "^3.7",
@@ -41,16 +42,13 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi",
-            "@php artisan package:discover --ansi",
-            "@php artisan fix:cache-paths"
+            "@php artisan package:discover --ansi"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
         "post-create-project-cmd": [
-            "@php artisan key:generate --ansi",
-            "@php artisan fix:cache-paths"
+            "@php artisan key:generate --ansi"
         ]
     },
     "config": {
