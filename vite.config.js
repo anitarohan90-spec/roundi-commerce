@@ -15,8 +15,4 @@ export default defineConfig({
     server: {
         cors: true,
     },
-    // ✅ Add this build section
-    build: {
-        target: 'es2020'
-    },
 });

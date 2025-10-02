@@ -1,4 +1,5 @@
 {
+    "$schema": "https://getcomposer.org/schema.json",
     "name": "raondi-commerce/raondi-commerce",
     "description": "Production ready Laravel application",
     "keywords": [
