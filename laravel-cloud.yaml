@@ -18,6 +18,7 @@ build:
       - php -r \"if(!is_dir('bootstrap/cache')) mkdir('bootstrap/cache', 0777, true);\""
 
     # 3. Run Laravel cleanup
+    - php artisan storage:link
     - php artisan config:clear
     - php artisan cache:clear
     - php artisan route:clear
