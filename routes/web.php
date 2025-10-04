@@ -32,7 +32,7 @@ Route::get('/csrf-token', fn () => response()->json(['token' => csrf_token()]));
 
 // After (Refactored)
 Route::get('/shop', ShopRedirectController::class)
-    ->middleware(['auth', 'role:shop_owner']) // Protect the route
+    ->middleware(['auth', 'role:shop_owner'])
     ->name('shop.redirect');
 // This will match URLs like: burner-supply.yourapp.com
 // You will also need a route for the actual shop admin panel

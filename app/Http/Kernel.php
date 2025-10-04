@@ -17,7 +17,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             // Uncomment if you want CSRF protection for forms
             // \App\Http\Middleware\VerifyCsrfToken::class,
-            \Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
+            // \Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
             \Illuminate\Session\Middleware\AuthenticateSession::class,
             \App\Http\Middleware\IdentifyTenant::class, // Add here
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
