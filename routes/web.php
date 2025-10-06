@@ -18,7 +18,7 @@ use App\Http\Controllers\ShopRedirectController;
 Route::get('/home', fn() => view('welcome'))->name('home');
 
 
-// Route::get('/landing', fn() => view('landing'));
+
 Route::get('/', function () {
     return view('pages.home');
 })->name('pages.home');
@@ -31,14 +31,9 @@ Route::get('/csrf-token', fn () => response()->json(['token' => csrf_token()]));
 ;
 
 // After (Refactored)
-Route::get('/shop', ShopRedirectController::class)
-    ->middleware(['auth', 'role:shop_owner'])
-    ->name('shop.redirect');
-// This will match URLs like: burner-supply.yourapp.com
-// You will also need a route for the actual shop admin panel
-Route::get('/shop/{slug}/admin', function (string $slug) {
-    // Your shop admin panel logic/view here...
-})->name('shop.admin');
+// Route::get('/shop/{slug}', ShopRedirectController::class)
+//     ->where('slug', '[A-Za-z0-9\-_]+')
+//     ->name('shop.redirect');
 
 Route::get('/.well-known/appspecific/com.chrome.devtools.json', function () {
     return response()->json([
@@ -48,7 +43,7 @@ Route::get('/.well-known/appspecific/com.chrome.devtools.json', function () {
 });
 
 
-Route::get('/search', SearchProducts::class)->name('product.search');
+
 // routes/web.php
 Route::get('/sso', [SsoController::class, 'generate'])->name('sso');
 Route::get('/orders/{order}/success', [OrderController::class, 'success'])->name('orders.success');

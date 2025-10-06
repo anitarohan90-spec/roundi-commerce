@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\Filament\Shop\Middleware;
 
 use App\Models\Shop;
-use App\Services\TenantService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,44 +10,38 @@ use Symfony\Component\HttpFoundation\Response;
 
 class VerifyShopOwner
 {
-    public function __construct(
-        protected TenantService $tenant,
-    ) {}
-
-    // app/Http/Middleware/VerifyShopOwner.php
-
+    /**
+     * Ensure the logged-in user owns or can manage the shop.
+     */
     public function handle(Request $request, Closure $next): Response
     {
-        // Be explicit: we expect a user authenticated on the 'shop' guard.
-        $user = Auth::guard('shop')->user();
+        // Resolve the tenant (shop)
+        $shop = $request->route('tenant') instanceof Shop
+            ? $request->route('tenant')
+            : Shop::where('slug', $request->route('tenant'))->first();
 
-        if (!$user) {
-            // This check is now more precise.
-            return redirect()->route('filament.shop.auth.login');
+        if (! $shop) {
+            abort(404, 'Shop not found.');
         }
 
-        // Admins are allowed
-        if ($user->role === 'super_admin' || $user->role === 'admin') {
+        $user = Auth::user();
+
+        // ✅ Allow super admins or global admins
+        if ($user && ($user->role === 'super_admin' || $user->role === 'admin')) {
             return $next($request);
         }
 
-        // Shop-owner flow
-        if ($user->role === 'shop_owner') {
-            $shop = $this->tenant->getTenant();
-            // $shop = $this->tenant->getTenant();
-
-            if (!$shop || $shop->owner_id !== $user->id) {
-                // Consider logging out of the specific guard instead of globally.
-                Auth::guard('shop')->logout(); // More targeted than Auth::logout()
-                return redirect()
-                    ->route('filament.shop.auth.login')
-                    ->withErrors(['data.email' => 'ACCESS DENIED. This is not your shop.']);
-            }
-
+        // ✅ Allow the shop owner to access their own shop
+        if ($user && $user->id === $shop->owner_id && $user->role === 'shop_owner') {
             return $next($request);
         }
 
-        // All other roles denied
-        abort(403, 'Unauthorized.');
+        // ❌ Access denied — redirect to login or show message
+        return redirect(
+            filament()->getPanel('shop')?->getLoginUrl(['tenant' => $shop->slug])
+            ?? url('/shop/login')
+        )->withErrors([
+            'data.email' => 'Access denied — you do not own or manage this shop.',
+        ]);
     }
 }

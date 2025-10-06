@@ -1,28 +1,30 @@
-<?php 
+<?php
+
 namespace App\Http\Middleware;
 
 use App\Services\TenantService;
 use Closure;
+use Filament\Facades\Filament; // ✅ Import the Filament facade
 use Illuminate\Http\Request;
-use Illuminate\Contracts\Auth\Guard;
 
 class IdentifyTenant
 {
-    public function __construct(protected TenantService $tenant) {}
+    // public function __construct(protected TenantService $tenantService) {}
 
-    /**
-     * Handle the incoming request and detect tenant.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
-     */
-    public function handle(Request $request, Closure $next)
-    {
-        // ✅ Detect tenant only here
-        $this->tenant->detectFromRequest($request);
+    // public function handle(Request $request, Closure $next)
+    // {
+    //     // This part already works correctly
+    //     $this->tenantService->detectFromRequest($request);
 
-        return $next($request);
-    }
+    //     // Get the tenant that was just detected
+    //     $shop = $this->tenantService->getTenant();
+
+    //     if ($shop) {
+    //         // ✅ ADD THIS LINE to inform Filament's native system
+    //         Filament::setTenant($shop);
+    //     }
+
+    //     return $next($request);
+    // }
 }
 

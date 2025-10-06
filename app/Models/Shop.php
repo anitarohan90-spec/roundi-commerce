@@ -38,6 +38,9 @@ class Shop extends Model
     }
 
 
+
+
+
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
@@ -103,10 +106,6 @@ class Shop extends Model
         return $this->hasMany(SiteFooter::class);
     }
 
-
-    // app/Models/Shop.php
-
-
     public function isExpiringSoon(int $days = 3): bool
     {
         return $this->expires_at !== null
@@ -139,4 +138,6 @@ class Shop extends Model
     {
         return 'slug';
     }
+
+   
 }

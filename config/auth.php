@@ -42,6 +42,11 @@ return [
         ],
     ],
 
+
+
+
+
+
     /*
     |--------------------------------------------------------------------------
     | User Providers
@@ -61,7 +66,15 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\ShopOwner::class,
         ],
+        'shops' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Shop::class,
+        ],
     ],
+
+
+
+
 
     /*
     |--------------------------------------------------------------------------

@@ -1,3 +1,5 @@
+
+{{-- pages/home.blade.php --}}
 @extends('components.layouts.page-layout')
  @section('content')
      <div accesskey="">

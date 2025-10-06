@@ -3,8 +3,9 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Shop\Pages\Auth\Login;
-use App\Http\Middleware\IdentifyTenant;
-use App\Http\Middleware\VerifyShopOwner;
+use App\Filament\Shop\Middleware\VerifyShopOwner;
+use App\Models\Shop;
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -24,28 +25,15 @@ class ShopPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        // 1. Build the dynamic brand name
-        $baseName = config('app.name');
-        $slug = request()->route('slug');
-
-        // Use a ternary operator for a cleaner assignment
-        $brandName = $slug ? "{$baseName} " . ucfirst($slug) : $baseName;
-
-        // --- END CRITICAL FIX AREA ---
-
         return $panel
             ->id('shop')
-            ->path('shop')
+            ->path('shop') // ✅ this defines /shop/{tenant}/...
             ->authGuard('shop')
-            ->login(Login::class)     // mystore.roundi.com/shop
-            ->profile()
-            ->brandName($brandName)
+            ->login(Login::class)
+            ->tenant(Shop::class, 'slug')
+            ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name'))
             ->colors(['primary' => Color::Emerald])
-
-            ->discoverResources(
-                in: app_path('Filament/Shop/Resources'),
-                for: 'App\\Filament\\Shop\\Resources'
-            )
+            ->discoverResources(in: app_path('Filament/Shop/Resources'), for: 'App\\Filament\\Shop\\Resources')
             ->discoverPages(in: app_path('Filament/Shop/Pages'), for: 'App\\Filament\\Shop\\Pages')
             ->pages([
                 \App\Filament\Shop\Pages\Dashboard::class,
@@ -54,7 +42,6 @@ class ShopPanelProvider extends PanelProvider
             ->widgets([
                 Widgets\AccountWidget::class,
                 Widgets\FilamentInfoWidget::class,
-                // uncomment more widgets as needed
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -66,7 +53,6 @@ class ShopPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                IdentifyTenant::class, // tenant detection
             ])
             ->authMiddleware([
                 Authenticate::class,
@@ -74,4 +60,3 @@ class ShopPanelProvider extends PanelProvider
             ]);
     }
 }
-

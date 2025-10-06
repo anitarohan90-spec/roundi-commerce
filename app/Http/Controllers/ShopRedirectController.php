@@ -2,45 +2,39 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Shop;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 use Filament\Facades\Filament;
 
 class ShopRedirectController
 {
     /**
-     * Handle the incoming request.
-     *
-     * Redirects a logged-in shop owner from a generic entry point
-     * to their specific tenant-aware Filament admin panel.
+     * Handle redirect to correct shop panel or public storefront.
      */
-    public function __invoke(Request $request): RedirectResponse
-    {
-        /** @var \App\Models\User $user */
-        $user = Auth::user();
 
-        // The route middleware should ensure the user is a shop owner,
-        // but we double-check for an associated shop.
-        $shop = $user->shop;
+    public function __invoke(Request $request, string $slug): View|RedirectResponse
+    {
+        // Look up the shop by slug
+        $shop = Shop::where('slug', $slug)->first();
 
         if (! $shop) {
-            // This can happen if a shop owner's account was created but the shop was deleted.
-            // Log them out and redirect with an error for security.
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect('/')->with('error', 'Your associated shop could not be found. Please contact support.');
+            abort(404, 'Shop not found');
         }
 
-        // ✅ This is the key change.
-        // We let Filament generate the correct URL for the shop's panel.
-        // It will automatically use the correct domain, subdomain, or path
-        // based on your Filament Tenancy configuration.
-        $shopPanelUrl = Filament::getPanel('shop')->getUrl(tenant: $shop);
+        // ✅ If user is logged in under this shop → redirect to dashboard
+        if (auth('shop')->check()) {
+            // This URL is incorrect because it doesn't match your panel's path
+            // return redirect()->to("/shop/{$shop->slug}/dashboard");
 
-        return redirect()->to($shopPanelUrl);
+            // ✅ This should be corrected to use your panel's path ("shop-admin")
+            return redirect()->to("/shop-admin/{$shop->slug}/dashboard");
+        }
+
+        // ✅ Otherwise, show the public shop page
+        return view('shop.show', compact('shop'));
     }
 }
 

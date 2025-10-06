@@ -10,8 +10,10 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Lab404\Impersonate\Models\Impersonate;
-
-class User extends Authenticatable implements FilamentUser, MustVerifyEmail
+use Filament\Models\Contracts\HasTenants;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Shop; // Make sure to import your Shop model
+class User extends Authenticatable implements HasTenants, FilamentUser, MustVerifyEmail
 {
     use HasFactory, Notifiable, Impersonate;
 
@@ -65,13 +67,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     // ------------------------
     // Relationships
-    // ------------------------
-
-    /** User belongs to a single shop (tenant) */
-    public function shop()
-    {
-        return $this->belongsTo(Shop::class);
-    }
+    // ------------------------    
 
     /** Shop owners may own one shop */
     public function ownedShop(): HasOne
@@ -101,16 +97,23 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function avatarColor(): string
     {
         $colors = [
-            'bg-indigo-600','bg-rose-600','bg-amber-600','bg-emerald-600',
-            'bg-cyan-600','bg-fuchsia-600','bg-purple-600','bg-blue-600',
-            'bg-teal-600','bg-orange-600',
+            'bg-indigo-600',
+            'bg-rose-600',
+            'bg-amber-600',
+            'bg-emerald-600',
+            'bg-cyan-600',
+            'bg-fuchsia-600',
+            'bg-purple-600',
+            'bg-blue-600',
+            'bg-teal-600',
+            'bg-orange-600',
         ];
         $index = crc32((string) $this->email ?: $this->name ?: 'user') % count($colors);
         return $colors[$index];
     }
-
-    
-
+    /**
+     * Helper to check if user is a shop owner.
+     */
     public function canAccessPanel(Panel $panel): bool
     {
         if ($panel->getId() === 'admin') {
@@ -129,9 +132,67 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     // Role checks
     // ------------------------
 
-    public function isSuperAdmin(): bool { return $this->role === self::ROLE_SUPER_ADMIN; }
-    public function isAdmin(): bool      { return $this->role === self::ROLE_ADMIN; }
-    public function isShopOwner(): bool  { return $this->role === self::ROLE_SHOP_OWNER; }
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+    public function isShopOwner(): bool
+    {
+        return $this->role === self::ROLE_SHOP_OWNER;
+    }
+
+    public function shop(): HasOne
+    {
+        return $this->hasOne(Shop::class, 'owner_id');
+    }
+
+
+
+
+    /**
+     * Filament tenancy integration.
+     *
+     * This checks if the user can access a specific tenant.
+     */
+    public function canAccessTenant(Model $tenant): bool
+    {
+        // Admins can access any shop
+        if ($this->isSuperAdmin() || $this->isAdmin()) {
+            return true;
+        }
+
+        // Shop owners can only access their own shop
+        if ($this->isShopOwner()) {
+            // Check if the tenant's ID matches the user's owned shop's ID.
+            // The `ownedShop` relationship must exist and not be null.
+            return $this->ownedShop?->id === $tenant->id;
+        }
+
+        // Other roles cannot access any shop tenant
+        return false;
+    }
+
+    /**
+     * Filament tenancy integration.
+     *
+     * This tells Filament which shops this user can access.
+     */
+    public function getTenants(Panel $panel): \Illuminate\Support\Collection
+    {
+        if ($panel->getId() === 'shop') {
+            if ($this->isShopOwner() && $this->ownedShop) {
+                return collect([$this->ownedShop]);
+            }
+
+            if ($this->isSuperAdmin() || $this->isAdmin()) {
+                return Shop::all();
+            }
+        }
+
+        return collect();
+    }
 }
-
-

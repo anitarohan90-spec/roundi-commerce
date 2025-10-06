@@ -19,9 +19,12 @@ return new class extends Migration
             $table->decimal('unit_price', 10, 2)->nullable();
             $table->decimal('total', 10, 2);
             $table->decimal('subtotal', 10, 2)->nullable();
+            $table->foreignId('shop_id')
+                ->nullable()
+                ->constrained('shops')
+                ->cascadeOnDelete();
             $table->timestamps();
         });
-
     }
 
     /**
