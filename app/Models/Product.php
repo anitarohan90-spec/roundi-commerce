@@ -1,20 +1,19 @@
 <?php
 
-
 namespace App\Models;
 
-use App\Models\Traits\BelongsToShop;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
+use Filament\Contracts\BelongsToTenant;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
 class Product extends ShopModel
 {
-    use HasFactory, HasSlug, BelongsToShop;
+    use HasFactory, HasSlug;
 
     protected $fillable = [
         'category_id',
@@ -41,7 +40,7 @@ class Product extends ShopModel
         return SlugOptions::create()
             ->generateSlugsFrom('name')
             ->saveSlugsTo('slug')
-            ->doNotGenerateSlugsOnUpdate(); // keep slug stable
+            ->doNotGenerateSlugsOnUpdate();
     }
 
     /*
@@ -49,6 +48,9 @@ class Product extends ShopModel
     | Relationships
     |--------------------------------------------------------------------------
     */
+     /**
+     * Get the shop that owns the product.
+     */
     public function shop(): BelongsTo
     {
         return $this->belongsTo(Shop::class);
@@ -94,7 +96,6 @@ class Product extends ShopModel
     {
         return $this->image
             ? Storage::url($this->image)
-            : asset('images/default-product.png'); // fallback for missing images
+            : asset('images/default-product.png');
     }
 }
-

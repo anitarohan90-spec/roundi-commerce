@@ -14,6 +14,8 @@ use Filament\Tables;
 class BackgroundColorsResource extends BaseResource
 {
     protected static ?string $model = BackgroundColor::class;
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
 
     protected static ?string $navigationIcon  = 'heroicon-o-swatch';
     protected static ?string $navigationGroup = 'Settings';

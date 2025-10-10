@@ -1,10 +1,7 @@
 <?php
 
-
 namespace App\Models;
 
-use App\Events\CategoryUpdated;
-use App\Models\Traits\BelongsToShop;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,7 +11,7 @@ use Spatie\Sluggable\SlugOptions;
 
 class Category extends ShopModel
 {
-    use HasFactory, HasSlug, BelongsToShop;
+    use HasFactory, HasSlug;
 
     protected $fillable = [
         'shop_id',
@@ -48,14 +45,18 @@ class Category extends ShopModel
         return $this->hasMany(Category::class, 'category_id');
     }
 
-
-    // 👇 This property automatically dispatches events for model changes
+    /*
+    |--------------------------------------------------------------------------
+    | Cache Busting
+    |--------------------------------------------------------------------------
+    */
     protected static function booted(): void
-{
-    static::saved(fn() => Cache::forget('categories'));
-    static::deleted(fn() => Cache::forget('categories'));
-}
+    {
+        parent::booted();
 
+        static::saved(fn() => Cache::forget('categories'));
+        static::deleted(fn() => Cache::forget('categories'));
+    }
 
     /*
     |--------------------------------------------------------------------------

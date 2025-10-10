@@ -3,21 +3,21 @@
 namespace App\Models;
 
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Lab404\Impersonate\Models\Impersonate;
-use Filament\Models\Contracts\HasTenants;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Shop; // Make sure to import your Shop model
+use Illuminate\Support\Collection;
+
 class User extends Authenticatable implements HasTenants, FilamentUser, MustVerifyEmail
 {
-    use HasFactory, Notifiable, Impersonate;
+    use HasFactory, Notifiable;
 
-    // User roles
+    // --- Properties ---
     const ROLE_SUPER_ADMIN = 'super_admin';
     const ROLE_ADMIN       = 'admin';
     const ROLE_SHOP_OWNER  = 'shop_owner';
@@ -25,33 +25,101 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
     const ROLE_CUSTOMER    = 'customer';
 
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'profile_photo',
-        'role',
-        'phone',
-        'avatar',
-        'shop_id',            // ✅ Ensure shop_id is fillable for tenant-based users
-        'email_verified_at',
-        'license_number',
-        'vehicle_type',
-        'vehicle_plate',
-        'is_online',
-        'is_available',
+        'name', 'email', 'password', 'profile_photo', 'role', 'phone', 'avatar',
+        'shop_id', 'email_verified_at', 'license_number', 'vehicle_type',
+        'vehicle_plate', 'is_online', 'is_available',
     ];
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['password', 'remember_token'];
 
     protected $casts = [
         'email_verified_at' => 'datetime',
         'role'              => 'string',
     ];
 
-    /** Accessor for avatar URL */
+    // --- Relationships ---
+
+    /**
+     * A user who is a shop owner owns one shop.
+     */
+    public function ownedShop(): HasOne
+    {
+        return $this->hasOne(Shop::class, 'owner_id');
+    }
+
+    // --- Filament Tenancy & Panel Access ---
+
+    /**
+     * Determines if the user can access the given Filament panel.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        // ✅ REFACTORED: Uses helper methods for better readability.
+        return match ($panel->getId()) {
+            'admin' => $this->isGlobalAdmin(),
+            'shop'  => $this->isShopOwner() || $this->isGlobalAdmin(),
+            default => false,
+        };
+    }
+
+    /**
+     * Determines if the user can access the given tenant (shop).
+     */
+    public function canAccessTenant(Model $tenant): bool
+    {
+        // ✅ REFACTORED: Uses the isGlobalAdmin() helper.
+        if ($this->isGlobalAdmin()) {
+            return true;
+        }
+
+        // Shop owners can only access the shop they own.
+        return $this->ownedShop?->id === $tenant->id;
+    }
+
+    /**
+     * Returns the collection of tenants (shops) the user has access to.
+     */
+    public function getTenants(Panel $panel): Collection
+    {
+        if ($panel->getId() !== 'shop') {
+            return collect();
+        }
+
+        // ✅ REFACTORED: A `match` expression is much cleaner than multiple `if` statements.
+        return match (true) {
+            $this->isGlobalAdmin() => Shop::all(),
+            $this->isShopOwner() && $this->ownedShop => collect([$this->ownedShop]),
+            default => collect(),
+        };
+    }
+
+    // --- Role Check Helpers ---
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    /**
+     * ✅ NEW: Helper to check for any administrative role.
+     */
+    public function isGlobalAdmin(): bool
+    {
+        return in_array($this->role, [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN]);
+    }
+
+    public function isShopOwner(): bool
+    {
+        return $this->role === self::ROLE_SHOP_OWNER;
+    }
+
+    // --- General Helpers & Accessors ---
+
     public function getAvatarUrlAttribute(): string
     {
         return $this->avatar && file_exists(public_path('storage/' . $this->avatar))
@@ -59,27 +127,11 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
             : '';
     }
 
-    /** Default role accessor */
-    public function getRoleAttribute($value)
+    public function getRoleAttribute($value): string
     {
         return $value ?? self::ROLE_CUSTOMER;
     }
 
-    // ------------------------
-    // Relationships
-    // ------------------------    
-
-    /** Shop owners may own one shop */
-    public function ownedShop(): HasOne
-    {
-        return $this->hasOne(Shop::class, 'owner_id');
-    }
-
-    // ------------------------
-    // Helpers
-    // ------------------------
-
-    /** Initials helper (Blade: {{ auth()->user()->initials() }}) */
     public function initials(): string
     {
         $words = preg_split('/\s+/', trim((string) $this->name));
@@ -87,112 +139,20 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
 
         foreach ($words as $w) {
             $initials .= strtoupper(mb_substr($w, 0, 1));
-            if (mb_strlen($initials) >= 2) break; // keep max 2 chars
+            if (mb_strlen($initials) >= 2) break;
         }
 
         return $initials ?: 'U';
     }
 
-    /** Color class for initials circle */
     public function avatarColor(): string
     {
         $colors = [
-            'bg-indigo-600',
-            'bg-rose-600',
-            'bg-amber-600',
-            'bg-emerald-600',
-            'bg-cyan-600',
-            'bg-fuchsia-600',
-            'bg-purple-600',
-            'bg-blue-600',
-            'bg-teal-600',
-            'bg-orange-600',
+            'bg-indigo-600', 'bg-rose-600', 'bg-amber-600', 'bg-emerald-600',
+            'bg-cyan-600', 'bg-fuchsia-600', 'bg-purple-600', 'bg-blue-600',
+            'bg-teal-600', 'bg-orange-600',
         ];
         $index = crc32((string) $this->email ?: $this->name ?: 'user') % count($colors);
         return $colors[$index];
-    }
-    /**
-     * Helper to check if user is a shop owner.
-     */
-    public function canAccessPanel(Panel $panel): bool
-    {
-        if ($panel->getId() === 'admin') {
-            return in_array($this->role, ['super_admin', 'admin']);
-        }
-
-        if ($panel->getId() === 'shop') {
-            return $this->role === 'shop_owner'
-                || in_array($this->role, ['super_admin', 'admin']);
-        }
-
-        return false;
-    }
-
-    // ------------------------
-    // Role checks
-    // ------------------------
-
-    public function isSuperAdmin(): bool
-    {
-        return $this->role === self::ROLE_SUPER_ADMIN;
-    }
-    public function isAdmin(): bool
-    {
-        return $this->role === self::ROLE_ADMIN;
-    }
-    public function isShopOwner(): bool
-    {
-        return $this->role === self::ROLE_SHOP_OWNER;
-    }
-
-    public function shop(): HasOne
-    {
-        return $this->hasOne(Shop::class, 'owner_id');
-    }
-
-
-
-
-    /**
-     * Filament tenancy integration.
-     *
-     * This checks if the user can access a specific tenant.
-     */
-    public function canAccessTenant(Model $tenant): bool
-    {
-        // Admins can access any shop
-        if ($this->isSuperAdmin() || $this->isAdmin()) {
-            return true;
-        }
-
-        // Shop owners can only access their own shop
-        if ($this->isShopOwner()) {
-            // Check if the tenant's ID matches the user's owned shop's ID.
-            // The `ownedShop` relationship must exist and not be null.
-            return $this->ownedShop?->id === $tenant->id;
-        }
-
-        // Other roles cannot access any shop tenant
-        return false;
-    }
-
-    /**
-     * Filament tenancy integration.
-     *
-     * This tells Filament which shops this user can access.
-     */
-    public function getTenants(Panel $panel): \Illuminate\Support\Collection
-    {
-        if ($panel->getId() === 'shop') {
-            if ($this->isShopOwner() && $this->ownedShop) {
-                return collect([$this->ownedShop]);
-            }
-
-            if ($this->isSuperAdmin() || $this->isAdmin()) {
-                return Shop::all();
-            }
-        }
-
-        return collect();
     }
 }

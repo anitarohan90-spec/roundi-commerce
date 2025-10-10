@@ -4,10 +4,8 @@ namespace App\Models;
 
 use App\Models\Traits\BelongsToShop;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
 
 class Header extends ShopModel
 {
@@ -45,8 +43,6 @@ class Header extends ShopModel
         static::saved(fn() => Cache::forget('header_theme'));
         static::deleted(fn() => Cache::forget('header_theme'));
     }
-
-
 
     public function shop(): BelongsTo
     {

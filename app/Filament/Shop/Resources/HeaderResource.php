@@ -15,6 +15,9 @@ class HeaderResource extends BaseResource
 {
     protected static ?string $model = Header::class;
 
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationGroup = 'Settings';
     protected static ?string $navigationLabel = 'Header settings';

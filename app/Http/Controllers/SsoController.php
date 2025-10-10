@@ -38,7 +38,7 @@ class SsoController extends Controller
 
         // Log the user in and set the tenant context
         Auth::login($user);
-        $tenant->setCurrentShop($shop);
+        $tenant->setTenant($shop);
 
         return redirect()->route('filament.shop.pages.dashboard');
     }

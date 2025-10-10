@@ -1,23 +1,29 @@
 <?php
-// app/Models/ShopModel.php
 
 namespace App\Models;
 
-// use App\Models\Scope\TenantScope;
-use App\Services\TenantService;
+use Filament\Facades\Filament;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class ShopModel extends Model
 {
+    /*
+    |--------------------------------------------------------------------------
+    | Tenant Auto Scope
+    |--------------------------------------------------------------------------
+    */
     protected static function booted(): void
     {
-        // static::addGlobalScope(new TenantScope());
+        static::addGlobalScope('tenant', function (Builder $query) {
+            if ($tenant = Filament::getTenant()) {
+                $query->where('shop_id', $tenant->id);
+            }
+        });
 
-        static::creating(function (Model $model) {
-            $tenant = app(TenantService::class);
-
-            if (!$model->shop_id && $tenantId = $tenant->getTenantId()) {
-                $model->setAttribute('shop_id', $tenantId);
+        static::creating(function ($model) {
+            if ($tenant = Filament::getTenant()) {
+                $model->shop_id = $tenant->id;
             }
         });
     }

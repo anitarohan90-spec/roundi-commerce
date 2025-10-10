@@ -22,7 +22,7 @@ class Kernel extends HttpKernel
     protected $middlewareAliases = [
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.shop' => VerifyShopOwner::class,
-        'tenant' => \App\Http\Middleware\IdentifyTenant::class,
+        // 'tenant' => \App\Http\Middleware\IdentifyTenant::class,
     ];
     
 

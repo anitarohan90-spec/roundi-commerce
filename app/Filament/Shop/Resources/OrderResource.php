@@ -16,6 +16,8 @@ use Filament\Tables;
 class OrderResource extends BaseResource
 {
     protected static ?string $model = Order::class;
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
     protected static ?string $navigationIcon = 'heroicon-o-shopping-cart';
     protected static ?string $navigationGroup = 'Shop';
     protected static ?string $navigationLabel = 'Orders';

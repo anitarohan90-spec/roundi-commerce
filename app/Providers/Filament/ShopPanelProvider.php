@@ -3,9 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Shop\Pages\Auth\Login;
-use App\Filament\Shop\Middleware\VerifyShopOwner;
 use App\Models\Shop;
-use Filament\Facades\Filament;
+use Filament\Facades\Filament; // [!add]
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -27,12 +26,20 @@ class ShopPanelProvider extends PanelProvider
     {
         return $panel
             ->id('shop')
-            ->path('shop') // ✅ this defines /shop/{tenant}/...
+            ->path('manage')
             ->authGuard('shop')
             ->login(Login::class)
-            ->tenant(Shop::class, 'slug')
-            ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name'))
-            ->colors(['primary' => Color::Emerald])
+
+            // ✅ This is the core change.
+            // We tell Filament that a User has a 'shops' relationship
+            // to find the tenants they belong to.
+            ->tenant(Shop::class, 'slug', 'shops') // [!changed]
+
+            // ✅ Use Filament's helper to get the tenant's name.
+            ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name')) // [!changed]
+            ->colors([
+                'primary' => Color::Emerald,
+            ])
             ->discoverResources(in: app_path('Filament/Shop/Resources'), for: 'App\\Filament\\Shop\\Resources')
             ->discoverPages(in: app_path('Filament/Shop/Pages'), for: 'App\\Filament\\Shop\\Pages')
             ->pages([
@@ -56,7 +63,6 @@ class ShopPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                VerifyShopOwner::class,
             ]);
     }
 }

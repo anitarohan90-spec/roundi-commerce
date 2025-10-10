@@ -14,7 +14,8 @@ use Filament\Tables\Table;
 class SiteFooterResource extends BaseResource
 {
     protected static ?string $model = SiteFooter::class;
-
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
     protected static ?string $navigationIcon = 'heroicon-o-paint-brush';
     protected static ?string $navigationGroup = 'Settings';
     protected static ?string $navigationLabel = 'Footer settings';

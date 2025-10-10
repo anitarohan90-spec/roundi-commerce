@@ -1,42 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- ✅ Basic Meta --}}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+
+    {{-- ✅ SEO & Social --}}
     <title>{{ $title ?? config('app.name') }}</title>
+    <meta name="description" content="{{ $description ?? 'Welcome to ' . config('app.name') }}" />
+    <meta name="keywords" content="{{ $keywords ?? config('app.name') . ', ecommerce, shop' }}" />
+    <meta name="author" content="{{ $author ?? config('app.name') }}" />
+
+    {{-- Open Graph / Facebook --}}
+    <meta property="og:title" content="{{ $title ?? config('app.name') }}" />
+    <meta property="og:description" content="{{ $description ?? 'Welcome to ' . config('app.name') }}" />
+    <meta property="og:image" content="{{ $ogImage ?? asset('images/og-default.jpg') }}" />
+    <meta property="og:url" content="{{ url()->current() }}" />
+    <meta property="og:type" content="website" />
+
+    {{-- Twitter Card --}}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ $title ?? config('app.name') }}" />
+    <meta name="twitter:description" content="{{ $description ?? 'Welcome to ' . config('app.name') }}" />
+    <meta name="twitter:image" content="{{ $ogImage ?? asset('images/og-default.jpg') }}" />
+
+    {{-- ✅ Styles --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
 
-<body class="sticky top-0 z-50 w-full">
+<body class="min-h-screen flex flex-col antialiased bg-gray-50 text-gray-900">
+
     @php
         $background = $background ?? \App\Models\BackgroundColor::first();
     @endphp
-    @if ($background)
-        <div class="min-h-screen flex flex-col" style="background-color: {{ $background->bg_color }};">
-            <main class="flex-grow">
-                <div class=" sm:px-6 lg:px-8">
-                    @yield('content')
-                </div>
-            </main>
-        </div>
-    @endif
+
+    <div
+        class="flex-grow"
+        @if ($background) style="background-color: {{ $background->bg_color }};" @endif
+    >
+        <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            @yield('content')
+        </main>
+    </div>
+
+    {{-- ✅ Footer (optional global) --}}
+    <footer class="bg-gray-900 text-gray-300 text-center py-4 mt-auto">
+        <p>&copy; {{ now()->year }} {{ config('app.name') }}. All rights reserved.</p>
+    </footer>
+
+    {{-- ✅ Scripts --}}
     @livewireScripts
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
-        // SweetAlert listener for Livewire toasts
+        // ✅ SweetAlert Toast Listener
         document.addEventListener('livewire:init', () => {
-            Livewire.on('toast', ({
-                message,
-                type = 'success'
-            }) => {
+            Livewire.on('toast', ({ message, type = 'success' }) => {
                 Swal.fire({
                     toast: true,
                     position: 'top-end',
                     icon: type,
-                    z title: message,
+                    title: message,
                     showConfirmButton: false,
                     timer: 3000,
                     timerProgressBar: true,
@@ -44,7 +70,7 @@
             });
         });
 
-        // SweetAlert confirmation for removing an item
+        // ✅ Confirm Delete / Remove Item
         function confirmRemove(itemId) {
             Swal.fire({
                 title: 'Are you sure?',
@@ -56,37 +82,18 @@
                 confirmButtonText: 'Yes, remove it!'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    Livewire.dispatch('removeItem', {
-                        id: itemId
-                    });
+                    Livewire.dispatch('removeItem', { id: itemId });
                 }
             });
         }
-    </script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            Livewire.on('modal-closed', () => {
-                setTimeout(() => {
-                    Livewire.dispatch('closeModal');
-                }, 2000);
-            });
-        });
-    </script>
 
-    @livewireScripts
-<script>
-    document.addEventListener('livewire:init', () => {
+        // ✅ Handle Livewire token expiration gracefully
         Livewire.onError((status, message) => {
             if (status === 419) {
-                console.error("⚠️ Livewire CSRF token expired.");
-                // Instead of hard refresh, just reload the token
+                console.error("⚠️ Livewire CSRF token expired. Reloading...");
                 window.location.reload();
             }
         });
-    });
-</script>
-
-
+    </script>
 </body>
-
 </html>

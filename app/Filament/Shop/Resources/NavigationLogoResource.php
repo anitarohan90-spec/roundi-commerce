@@ -15,6 +15,9 @@ class NavigationLogoResource extends BaseResource
 {
     protected static ?string $model = NavigationLogoHeader::class;
 
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
+
     protected static ?string $navigationIcon = 'heroicon-s-cog';
     protected static ?string $navigationGroup = 'Settings';
     protected static ?string $navigationLabel = 'Logo settings';

@@ -12,6 +12,9 @@ class MarqueeMessageResource extends BaseResource
 {
     protected static ?string $model = MarqueeMessage::class;
 
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
+
     protected static ?string $navigationIcon = 'heroicon-o-megaphone';
     protected static ?string $navigationGroup = 'Settings';
     protected static ?string $navigationLabel = 'Advertisement';

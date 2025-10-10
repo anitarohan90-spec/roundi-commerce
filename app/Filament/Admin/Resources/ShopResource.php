@@ -14,6 +14,7 @@ use App\Filament\Admin\Resources\ShopResource\RelationManagers\MarqueeMessagesRe
 use App\Filament\Admin\Resources\ShopResource\RelationManagers\NavigationLogosRelationManager;
 use App\Filament\Admin\Resources\ShopResource\RelationManagers\SettingsRelationManager;
 use App\Filament\Admin\Resources\ShopResource\RelationManagers\SiteFootersRelationManager;
+use Filament\Tables\Actions\Action;
 use App\Models\Shop;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -78,12 +79,12 @@ class ShopResource extends BaseResource
                 Tables\Columns\TextColumn::make('products_count')
                     ->label('Products')
                     ->sortable()
-                    ->formatStateUsing(fn ($state, $record) => $record->products()->count()),
+                    ->formatStateUsing(fn($state, $record) => $record->products()->count()),
 
                 Tables\Columns\TextColumn::make('categories_count')
                     ->label('Categories')
                     ->sortable()
-                    ->formatStateUsing(fn ($state, $record) => $record->categories()->count()),
+                    ->formatStateUsing(fn($state, $record) => $record->categories()->count()),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime('M d, Y H:i')
@@ -95,6 +96,12 @@ class ShopResource extends BaseResource
             ])
             ->filters([])
             ->actions([
+                // ✅ Add this action to view the public shop page
+                Action::make('view_public')
+                    ->label('View Public Page')
+                    ->icon('heroicon-o-link')
+                    ->url(fn(Shop $record): string => route('shop.public.show', ['shop' => $record->slug]))
+                    ->openUrlInNewTab(),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

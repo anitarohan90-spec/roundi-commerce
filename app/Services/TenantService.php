@@ -4,60 +4,40 @@ namespace App\Services;
 
 use App\Models\Shop;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class TenantService
 {
-    protected ?Shop $currentShop = null;
+    protected ?Shop $tenant = null;
 
-    public function detectFromRequest(Request $request): void
+    public function resolveTenant(): ?Shop
     {
-        $this->currentShop = $this->detectBySlug($request);
+        if ($this->tenant) return $this->tenant;
 
-        if (!$this->currentShop && Auth::guard('shop')->check()) {
-            abort(403, 'No accessible shop found for this request.');
+        $slug = request()->route('tenant') ?? request()->segment(2);
+
+        if (is_string($slug)) {
+            $this->tenant = Shop::where('slug', $slug)->first();
         }
 
-        if ($this->currentShop) {
-            app()->instance('tenant', $this->currentShop);
-        }
-    }
-
-    private function detectBySlug(Request $request): ?Shop
-    {
-        // Filament passes the tenant parameter from route
-        $tenantParam = $request->route('tenant');
-
-        if ($tenantParam instanceof Shop) {
-            return $tenantParam;
+        if (!$this->tenant) {
+            abort(404, 'Shop not found.');
         }
 
-        if (is_string($tenantParam)) {
-            return Shop::where('slug', $tenantParam)->first();
-        }
-
-        // Fallback for public route /shop/{slug}
-        $slug = $request->route('shop') ?? $request->segment(2);
-        if ($slug) {
-            return Shop::where('slug', $slug)->first();
-        }
-
-        return null;
+        return $this->tenant;
     }
 
     public function getTenant(): ?Shop
     {
-        return $this->currentShop;
+        return $this->tenant ?? $this->resolveTenant();
+    }
+
+    public function getTenantSlug(): ?string
+    {
+        return $this->getTenant()?->slug;
     }
 
     public function getTenantId(): ?int
     {
-        return $this->currentShop?->id;
-    }
-
-    public function setTenant(Shop $shop): void
-    {
-        $this->currentShop = $shop;
-        app()->instance('tenant', $shop);
+        return $this->getTenant()?->id;
     }
 }

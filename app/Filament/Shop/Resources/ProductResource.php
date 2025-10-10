@@ -18,6 +18,8 @@ use Filament\Tables\Table;
 class ProductResource extends BaseResource
 {
     protected static ?string $model = Product::class;
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop'; 
 
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
     protected static ?string $navigationGroup = 'Shop';

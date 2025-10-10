@@ -15,6 +15,8 @@ use Filament\Tables;
 class CategoryResource extends BaseResource
 {
     protected static ?string $model = Category::class;
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
 

@@ -14,6 +14,8 @@ use Filament\Tables;
 class CustomerResource extends BaseResource
 {
     protected static ?string $model = Customer::class;
+    // 👇 ADD THIS LINE
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
 
     protected static ?string $navigationIcon  = 'heroicon-o-user-group';
     protected static ?string $navigationGroup = 'Shop';

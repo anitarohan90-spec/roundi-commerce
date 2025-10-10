@@ -2,49 +2,79 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
-use Illuminate\Support\Carbon;
 
 class Shop extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name',
-        'slug',
-        'owner_id',
-        'settings',
-        'subdomain',
-        'expires_at',
-        'domain',
-        'address',
-        'phone',
-        'is_active',
+        'name', 'slug', 'owner_id', 'settings', 'subdomain',
+        'expires_at', 'domain', 'address', 'phone', 'is_active',
     ];
-
 
     protected $casts = [
         'settings' => 'array',
         'expires_at' => 'datetime',
     ];
 
+    public function getTenantKeyName(): string
+    {
+        return 'slug'; // used in ->tenant(Shop::class, 'slug') in panel provider
+    }
 
-    public function owner(): BelongsTo
+
+    public function owner()
     {
         return $this->belongsTo(User::class, 'owner_id');
     }
 
-
-
-
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class);
+    }
 
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
     }
+
+
+    /**
+     * This method is required by the HasTenancy interface.
+     * It returns the menu items for the tenant switcher.
+     */
+    public function getTenantMenuItemsList(): Collection // [!changed] Add the ": Collection" return type
+    {
+        return collect([
+            // Add any tenant-specific menu items here if needed
+        ]);
+    }
+
+    public function getTenantName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * This method is required by the HasTenancy interface.
+     * It returns the menu items for the tenant switcher.
+     */
+    public function getTenantMenuItems(): Collection
+    {
+        return collect([
+            // Add any tenant-specific menu items here if needed
+        ]);
+    }
+
+    /**
+     * Define the relationship back to the users.
+     */
+
 
     public function categories(): HasMany
     {
@@ -138,6 +168,4 @@ class Shop extends Model
     {
         return 'slug';
     }
-
-   
 }
