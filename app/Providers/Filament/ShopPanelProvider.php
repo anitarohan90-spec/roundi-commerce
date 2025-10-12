@@ -33,10 +33,13 @@ class ShopPanelProvider extends PanelProvider
             // ✅ This is the core change.
             // We tell Filament that a User has a 'shops' relationship
             // to find the tenants they belong to.
-            ->tenant(Shop::class, 'slug', 'shops') // [!changed]
-
+            // ->tenant(Shop::class, 'slug', 'shops') // [!changed]
+            ->tenant(Shop::class, slugAttribute: 'slug')
+        ->tenantDomain('{tenant:slug}.laravel.cloud')
+            // ->tenant(Shop::class, slugAttribute: 'domain')
+            // ->tenantDomain('{tenant:domain}')
             // ✅ Use Filament's helper to get the tenant's name.
-            ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name')) // [!changed]
+            ->brandName(fn() => Filament::getTenant()?->name ?? config('app.name')) // [!changed]
             ->colors([
                 'primary' => Color::Emerald,
             ])

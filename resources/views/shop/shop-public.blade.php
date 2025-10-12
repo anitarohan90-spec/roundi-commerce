@@ -9,9 +9,11 @@
     @if($shop->logo_url)
         <meta property="og:image" content="{{ asset($shop->logo_url) }}">
     @endif
+    <livewire:home-page  />
+    <livewire:hybrid-cart />
+    <livewire:site-footer />
 @endsection
 
-@section('content')
-    {{-- Pass the Shop model into Livewire; typed public property in component will accept it --}}
-    <livewire:home-page :shop="$shop" />
-@endsection
+
+
+

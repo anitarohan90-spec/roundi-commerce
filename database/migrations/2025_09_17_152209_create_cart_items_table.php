@@ -22,6 +22,12 @@ return new class extends Migration
             $table->decimal('subtotal', 10, 2)->nullable();
             $table->decimal('tax_amount', 10, 2)->nullable();
             $table->decimal('tax_rate', 5, 2)->nullable();
+                 $table->foreignId('shop_id')
+                  ->nullable() // Consider making it nullable for backward compatibility
+                  ->after('id') // Place it after the 'id' column
+                  ->constrained() // Assumes a 'shops' table exists
+                  ->onDelete('cascade'); // Delete cart items if the shop is deleted
+        
             $table->decimal('discount_amount', 10, 2)->nullable()->default(0);
             $table->timestamps();
         });

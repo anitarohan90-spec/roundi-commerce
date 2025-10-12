@@ -3,19 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Shop;
+use Illuminate\Http\Request;
 
 class ShopController extends Controller
 {
-    /**
-     * Display the public homepage for a specific shop.
-     */
     public function show(Shop $shop)
     {
-        // Pass the shop slug to the Livewire component
-        return view('shop.shop-public', [
+        if (! $shop->is_active) {
+            abort(404, 'This shop is not currently available.');
+        }
+
+        // ✅ Instead of 'shop.show', render your main home view
+        // and pass the shop data to it.
+        return view('pages.home', [
             'shop' => $shop,
         ]);
     }
 }
-
-

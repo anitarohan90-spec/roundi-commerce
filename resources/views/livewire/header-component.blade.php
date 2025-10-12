@@ -1,4 +1,4 @@
-<div style="background-color: {{ $background->bg_color4 }};"
+<div style="background-color: {{ $background->bg_color4 ?? '#ffffff' }}"
     class="mx-auto w-full max-w-7xl rounded-2xl border md:mt-2 mb-0.5 shadow-md hover:shadow-lg transition duration-300 pt-1 pb-6 ease-in-out px-4 sm:px-6 lg:px-8">
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-0 md:gap-10 pt-4 md:pt-14 pb-4 text-center md:text-left">

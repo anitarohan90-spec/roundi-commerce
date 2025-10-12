@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('status_color')->default('green'); // badge color
             $table->string('bg_color')->default('#f3f4f6')->nullable();
             $table->string('bg_color1')->default('#f3f4f6')->nullable();
+            $table->string('bg_color4')->default('#f3f4f6')->nullable();
             $table->text('description')->nullable();
             $table->string('phone')->nullable();
             $table->string('contact_title')->nullable();

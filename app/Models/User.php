@@ -9,6 +9,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
@@ -154,5 +155,27 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
         ];
         $index = crc32((string) $this->email ?: $this->name ?: 'user') % count($colors);
         return $colors[$index];
+    }
+
+     /**
+     * The shops that the user owns.
+     * This is REQUIRED for Filament's multi-tenancy.
+     */
+    /**
+ * The shops that the user owns.
+ * This is REQUIRED for Filament's multi-tenancy.
+ */
+public function shops(): HasMany
+{
+    return $this->hasMany(Shop::class, 'owner_id');
+}
+
+    /**
+     * You might still have a 'shop' relationship for a single tenant.
+     * It's good to keep, but 'shops' is what Filament will use.
+     */
+    public function shop():HasOne
+    {
+        return $this->hasOne(Shop::class, 'owner_id');
     }
 }

@@ -20,6 +20,10 @@ class Header extends ShopModel
         'website',
         'instagram',
         'address',
+        'status_color',
+        'bg_color',
+        'bg_color1',
+        'bg_color4',
     ];
 
     /**

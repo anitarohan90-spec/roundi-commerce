@@ -4,14 +4,25 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\NavigationLogoHeader as NavigationLogoHeaderModel;
+use App\Models\Shop;
 
 class NavigationLogoHeader extends Component
 {
     public $logo;
     public $link;
 
-    public function mount()
+    /**
+     * This public property will be populated by the `:shop` parameter
+     * from the Blade view.
+     */
+    public Shop $shop;
+
+    /**
+     * The mount method receives the parameters when the component is initialized.
+     */
+    public function mount(Shop $shop)
     {
+        $this->shop = $shop;
         $record = NavigationLogoHeaderModel::first();
 
         if ($record) {

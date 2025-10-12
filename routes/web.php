@@ -15,16 +15,19 @@ use Livewire\Volt\Volt;
 use App\Livewire\SearchProducts;
 
 
-// Set the primary homepage to the root URL
-Route::get('/', function () {
-    return view('pages.home');
-})->name('home');
 
-// Public storefront per shop
-// Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.shop-public');
-// 🌐 This is the public-facing route for customers
-Route::get('/{shop:slug}', [ShopController::class, 'show'])->name('shop.public.show');
+
+Route::get('/', fn() => view('pages.home'))->name('home');
+Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
+
+
+// Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
+
+
+// 3. OTHER SPECIFIC ROUTES: These should follow the non-parameterized routes
 Route::get('/search', SearchProducts::class)->name('product.search');
+Route::get('/product/{slug}', ProductShow::class)->name('product.show');
+
 Route::get('/csrf-token', fn() => response()->json(['token' => csrf_token()]));
 Route::get('/.well-known/appspecific/com.chrome.devtools.json', function () {
     return response()->json([

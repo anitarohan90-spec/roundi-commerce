@@ -21,8 +21,6 @@ return new class extends Migration
             $table->foreignId('customer_id')->nullable()->constrained('users')->onDelete('cascade');
             $table->foreignId('cart_id')->nullable()->constrained()->onDelete('cascade'); //  add this
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
-
-
             $table->string('number')->unique();
             $table->enum('status', ['pending', 'paid', 'processing', 'shipped', 'completed', 'cancelled'])->default('pending');
             $table->decimal('subtotal', 10, 2);

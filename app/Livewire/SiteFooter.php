@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Footer;
+use App\Models\Shop;
 use App\Models\SiteFooter as SiteFooterModel;
 use Livewire\Component;
 
@@ -12,8 +13,18 @@ class SiteFooter extends Component
 
     protected $listeners = ['footerUpdated' => 'refreshFooters'];
 
-    public function mount()
+    /**
+     * This public property will be populated by the `:shop` parameter
+     * from the Blade view.
+     */
+    public Shop $shop;
+
+    /**
+     * The mount method receives the parameters when the component is initialized.
+     */
+    public function mount(Shop $shop)
     {
+        $this->shop = $shop;
         $this->refreshFooters();
 
         // Reuse the same logo from NavigationLogoHeader

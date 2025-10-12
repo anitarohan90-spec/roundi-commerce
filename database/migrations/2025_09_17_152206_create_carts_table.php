@@ -15,6 +15,11 @@ return new class extends Migration
             $table->string('session_id')->nullable()->unique();
             $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade'); //  add this
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');
+                 $table->foreignId('shop_id')
+                  ->nullable() // Consider making it nullable for backward compatibility
+                  ->after('id') // Place it after the 'id' column
+                  ->constrained() // Assumes a 'shops' table exists
+                  ->onDelete('cascade'); // Delete cart items if the shop is deleted        
             $table->decimal('total', 10, 2)->default(0);
             $table->timestamps();
         });

@@ -3,16 +3,27 @@
 
 namespace App\Livewire;
 
+use App\Models\Shop;
 use App\Services\CartService;
 use Livewire\Attributes\On; // <-- Important!
 use Livewire\Component;
 
 class CartButton extends Component
 {
+
     public int $count = 0;
 
-    public function mount(CartService $cartService): void
+    /**
+     * This public property will be populated by the `:shop` parameter
+     * from the Blade view.
+     */
+    public Shop $shop;
+
+
+
+    public function mount(CartService $cartService, Shop $shop): void
     {
+         $this->shop = $shop;
         $this->count = $cartService->count();
     }
 

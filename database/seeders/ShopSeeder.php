@@ -19,7 +19,6 @@ class ShopSeeder extends Seeder
         ];
 
         $baseDomain = config('app.shop_domain', 'roundi.com');
-        // 👆 configurable in config/app.php or .env: SHOP_BASE_DOMAIN=roundi.com
 
         foreach ($shops as $ownerName => [$shopName, $logoPath]) {
             $owner = User::where('name', $ownerName)
@@ -27,12 +26,13 @@ class ShopSeeder extends Seeder
                 ->first();
 
             if (! $owner) {
+                $this->command->warn("⚠️ Skipping shop {$shopName} — owner {$ownerName} not found.");
                 continue;
             }
 
             $slug = Str::slug($shopName);
 
-            Shop::firstOrCreate(
+            $shop = Shop::updateOrCreate(
                 ['owner_id' => $owner->id],
                 [
                     'name'      => $shopName,
@@ -43,12 +43,15 @@ class ShopSeeder extends Seeder
                     'domain'    => app()->environment('local')
                         ? "{$slug}.test"
                         : "{$slug}.{$baseDomain}",
-                    'subdomain' => app()->environment('local')
-                        ? null
-                        : "{$slug}.{$baseDomain}",
                     'is_active' => true,
                 ]
             );
+
+            $this->command->info("✅ Created or updated shop: {$shop->name} ({$shop->domain})");
+        }
+
+        if (Shop::count() === 0) {
+            $this->command->error('❌ No shops were created. Ensure ShopOwnerSeeder ran first.');
         }
     }
 }
