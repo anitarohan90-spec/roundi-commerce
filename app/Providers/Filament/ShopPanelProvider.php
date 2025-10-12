@@ -35,7 +35,7 @@ class ShopPanelProvider extends PanelProvider
             // to find the tenants they belong to.
             ->tenant(Shop::class, 'slug', 'shops') // [!changed]
             // ->tenant(Shop::class, slugAttribute: 'slug')
-        // ->tenantDomain('{tenant:slug}.laravel.cloud')
+        ->tenantDomain('{tenant:slug}.laravel.cloud')
             // ->tenant(Shop::class, slugAttribute: 'domain')
             // ->tenantDomain('{tenant:domain}')
             // ✅ Use Filament's helper to get the tenant's name.
