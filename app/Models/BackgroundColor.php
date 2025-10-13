@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Cache;
 class BackgroundColor extends ShopModel
 {
     /** @use HasFactory<\Database\Factories\BackgroundColorFactory> */
-    use HasFactory,BelongsToShop;
+    use HasFactory, BelongsToShop;
 
     protected $fillable = [
         'bg_color',
@@ -26,7 +26,6 @@ class BackgroundColor extends ShopModel
     {
         return $this->belongsTo(Shop::class);
     }
-
 
     protected static function booted(): void
     {

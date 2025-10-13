@@ -17,8 +17,14 @@ use App\Livewire\SearchProducts;
 
 
 
-Route::get('/', fn() => view('pages.home'))->name('home');
+// 🌐 Global landing page (no tenant/shop)
+Route::get('/', [ShopController::class, 'landing'])->name('landing');
+
+// 🏪 Individual shop landing page
 Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
+
+// Route::get('/', fn() => view('pages.home'))->name('home');
+// Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
 
 
 // Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');

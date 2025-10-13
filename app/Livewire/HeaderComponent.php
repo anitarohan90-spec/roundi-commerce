@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Livewire;
 
 use Livewire\Component;
@@ -18,40 +17,23 @@ class HeaderComponent extends Component
     {
         $this->shop = $shop ?? Filament::getTenant();
 
-        try {
-            // Load from tenant or fallback
-            $this->background = $this->shop?->backgroundColors()->first()
-                ?? BackgroundColor::latest()->first();
-
-            // ✅ Ensure we always have an object
-            if (! $this->background) {
-                $this->background = (object) [
-                    'bg_color4' => '#ffffff',
-                ];
-            }
-
-            $this->header = $this->shop?->header()->first()
-                ?? Header::latest()->first()
-                ?? (object) [
-                    'shop_name' => 'My Shop',
-                    'status_text' => 'Open',
-                    'description' => '',
-                    'contact_title' => '',
-                    'address' => '',
-                    'instagram' => '',
-                    'phone' => '',
-                    'website' => '',
-                ];
-        } catch (\Throwable $e) {
-            report($e);
-            $this->background = (object) [
+        // Load relational data or fallback
+        $this->background = $this->shop?->backgroundColor
+            ?? new BackgroundColor([
                 'bg_color4' => '#ffffff',
-            ];
-            $this->header = (object) [
+            ]);
+
+        $this->header = $this->shop?->header
+            ?? new Header([
                 'shop_name' => 'My Shop',
-                'status_text' => '',
-            ];
-        }
+                'status_text' => 'Open',
+                'description' => '',
+                'contact_title' => '',
+                'address' => '',
+                'instagram' => '',
+                'phone' => '',
+                'website' => '',
+            ]);
     }
 
     public function render()

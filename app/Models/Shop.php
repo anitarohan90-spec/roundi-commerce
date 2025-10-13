@@ -13,8 +13,16 @@ class Shop extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name', 'slug', 'owner_id', 'settings', 'subdomain',
-        'expires_at', 'domain', 'address', 'phone', 'is_active',
+        'name',
+        'slug',
+        'owner_id',
+        'settings',
+        'subdomain',
+        'expires_at',
+        'domain',
+        'address',
+        'phone',
+        'is_active',
     ];
 
     protected $casts = [
@@ -37,12 +45,24 @@ class Shop extends Model
     {
         return $this->belongsToMany(User::class);
     }
-    
+
 
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
     }
+
+
+    public function header()
+    {
+        return $this->hasOne(\App\Models\Header::class);
+    }
+
+    public function backgroundColor()
+    {
+        return $this->hasOne(\App\Models\BackgroundColor::class);
+    }
+
 
 
     /**

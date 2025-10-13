@@ -6,12 +6,12 @@
         {{-- For /shop/{slug} routes, the controller provides $shop. --}}
         {{-- The colon ':' is crucial - it passes the variable, not a string. --}}
         <livewire:home-page :shop="$shop" />
-    @else
+    {{-- @else --}}
         {{-- For the main '/' route, no $shop is passed. --}}
-        <livewire:home-page />
+        {{-- <livewire:home-page /> --}}
     @endisset
 
     {{-- These components likely need the shop context as well --}}
-    <livewire:hybrid-cart :shop="$shop ?? null" />
-    <livewire:site-footer :shop="$shop ?? null" />
+    {{-- <livewire:hybrid-cart :shop="$shop ?? null" />
+    <livewire:site-footer :shop="$shop ?? null" /> --}}
 @endsection
