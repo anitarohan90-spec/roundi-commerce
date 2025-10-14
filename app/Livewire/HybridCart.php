@@ -237,18 +237,19 @@ public function openCart(): void
     }
 
     /** Validation rules */
+    /** Validation rules */
     protected function rules(): array
     {
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:25'],
-            'shipping_address' => ['required', 'string', 'max:500'], // Increased max for address
+            // UPDATED: Added regex validation for phone number format
+            'phone' => ['required', 'string', 'max:25', 'regex:/^\+?\d{1,4}[-.\s]?\d{1,14}$/'],
+            'shipping_address' => ['required', 'string', 'max:500'],
             'payment_type' => ['required', Rule::in(['online', 'cod'])],
-            // 'method' is required only if payment_type is 'online'
             'method' => [
                 Rule::requiredIf($this->payment_type === 'online'),
-                Rule::in(['mpesa', 'pesapal', null]), // Include null for when it's not required
+                Rule::in(['mpesa', 'pesapal', null]),
             ],
         ];
     }
