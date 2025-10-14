@@ -15,5 +15,5 @@
 
     {{-- These components likely need the shop context as well --}}
     <livewire:hybrid-cart :shop="$shop ?? null" />
-    <livewire:site-footer :shop="$shop ?? null" />
+    {{-- <livewire:site-footer :shop="$shop ?? null" /> --}}
 @endsection

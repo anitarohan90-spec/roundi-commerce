@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     {{-- ✅ Basic Meta --}}
     <meta charset="UTF-8" />
@@ -36,18 +37,40 @@
         $background = $background ?? \App\Models\BackgroundColor::first();
     @endphp
 
-    <div
-        class="flex-grow"
-        @if ($background) style="background-color: {{ $background->bg_color }};" @endif
-    >
+    <div class="flex-grow"
+        @if ($background) style="background-color: {{ $background->bg_color }};" @endif>
         <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
             @yield('content')
         </main>
     </div>
 
     {{-- ✅ Footer (optional global) --}}
-    <footer class="bg-gray-900 text-gray-300 text-center py-4 mt-auto">
-        <p>&copy; {{ now()->year }} {{ config('app.name') }}. All rights reserved.</p>
+    <footer class="bg-gray-900 text-gray-300 text-center py-2 mt-auto">
+        {{-- <footer
+            class="w-full shadow-md rounded-lg"
+            style="background-color: {{ $background->bg_color }};"
+        > --}}
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 sm:px-6 lg:px-8  gap-4">
+
+                {{-- Logo --}}
+                <div class="flex items-center">
+                    <a href="https://www.ribaru-mins.com" class="flex items-center space-x-2">
+                        <img
+                            src="{{ asset('storage/logos/ribaru-mins.svg') }}"
+                            alt="Site Logo"
+                            class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto rounded-full object-contain"
+                        >
+                    </a>
+                </div>
+
+                {{-- Footer Text --}}
+                <div class="text-center sm:text-right w-full sm:w-auto">
+                    <p class="text-xs sm:text-sm md:text-base text-white font-medium">
+                        © {{ date('Y') }} {{ config('app.name') }}. Terms and Conditions
+                    </p>
+                </div>
+            </div>
+
     </footer>
 
     {{-- ✅ Scripts --}}
@@ -57,7 +80,10 @@
     <script>
         // ✅ SweetAlert Toast Listener
         document.addEventListener('livewire:init', () => {
-            Livewire.on('toast', ({ message, type = 'success' }) => {
+            Livewire.on('toast', ({
+                message,
+                type = 'success'
+            }) => {
                 Swal.fire({
                     toast: true,
                     position: 'top-end',
@@ -82,7 +108,9 @@
                 confirmButtonText: 'Yes, remove it!'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    Livewire.dispatch('removeItem', { id: itemId });
+                    Livewire.dispatch('removeItem', {
+                        id: itemId
+                    });
                 }
             });
         }
@@ -96,4 +124,5 @@
         });
     </script>
 </body>
+
 </html>
