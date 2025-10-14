@@ -1,4 +1,4 @@
-<nav 
+<nav
     x-data="{ open: false }"
     class="border-b border-gray-200 rounded-lg sticky top-0 z-30"
     style="background-color: {{ $background->bg_color3 ?? '#ffffff' }};"
@@ -8,13 +8,14 @@
             {{-- Logo / Brand --}}
             <div class="flex-shrink-0">
                 @if ($header?->logo)
-                    <img src="{{ asset('storage/logos/' . $header->logo) }}" 
+                    <img src="{{ asset('storage/logos/' . $header->logo) }}"
                          alt="{{ $header->shop_name }} Logo"
                          class="w-10 h-10 rounded-full object-cover border border-gray-200 shadow-sm" />
                 @else
-                    <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 
-                                text-gray-500 text-center font-bold shadow-sm text-lg md:text-xl">
-                        {{ strtoupper(substr($header?->shop_name ?? 'NA', 0, 2)) }}
+                 <div>
+                        {{--</div> class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100
+                                text-gray-500 text-center font-bold shadow-sm text-lg md:text-xl"> --}}
+                        {{-- {{ strtoupper(substr($header?->shop_name ?? 'NA', 0, 2)) }} --}}
                     </div>
                 @endif
             </div>
@@ -29,8 +30,8 @@
                             <path d="m21 21-4.3-4.3" />
                         </svg>
                     </div>
-                    <input type="text" 
-                           wire:model.live="searchTerm" 
+                    <input type="text"
+                           wire:model.live="searchTerm"
                            placeholder="Search menu..."
                            class="block w-full pl-10 pr-3 py-2 border border-black rounded-md text-sm focus:ring-1 focus:ring-black" />
                 </div>
@@ -93,8 +94,8 @@
                         <path d="m21 21-4.3-4.3" />
                     </svg>
                 </div>
-                <input type="text" 
-                       wire:model.live="searchTerm" 
+                <input type="text"
+                       wire:model.live="searchTerm"
                        @keydown.enter="open = false"
                        placeholder="Search menu..."
                        class="block w-full pl-10 pr-3 py-2 border border-black rounded-md text-sm focus:ring-1 focus:ring-black" />

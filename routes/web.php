@@ -18,16 +18,11 @@ use App\Livewire\SearchProducts;
 
 
 // 🌐 Global landing page (no tenant/shop)
-Route::get('/', [ShopController::class, 'landing'])->name('landing');
+// Route::get('/',function   [ShopController::class, 'home'])->name('home');
+Route::get('/', function () { return view('pages.home');})->name('pages.home');
 
 // 🏪 Individual shop landing page
-Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
-
-// Route::get('/', fn() => view('pages.home'))->name('home');
-// Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
-
-
-// Route::get('/shop/{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
+Route::get('{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
 
 
 // 3. OTHER SPECIFIC ROUTES: These should follow the non-parameterized routes
