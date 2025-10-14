@@ -1,5 +1,7 @@
 <?php
 
+
+
 namespace App\Livewire;
 
 use App\Models\Product;
@@ -76,22 +78,20 @@ class ProductModal extends Component
 
 
 
- public function confirmAddToCart(): void
-{
-    if (!$this->selectedProduct) {
-        session()->flash('error', 'No product selected.');
-        return;
+    public function confirmAddToCart(): void
+    {
+        if (!$this->selectedProduct) {
+            session()->flash('error', 'No product selected.');
+            return;
+        }
+
+        $this->dispatch('cart:add', productId: $this->selectedProduct->id, qty: $this->qty);
+
+        $this->showSuccess = true;
+
+        // Fire browser event for JS listener
+        $this->dispatch('modal-closed');
     }
-
-    $this->dispatch('cart:add', productId: $this->selectedProduct->id, qty: $this->qty);
-
-    $this->showSuccess = true;
-
-    // Fire browser event for JS listener
-    $this->dispatch('modal-closed');
-
-}
-
 
 
     /**

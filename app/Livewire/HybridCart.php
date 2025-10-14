@@ -237,7 +237,6 @@ public function openCart(): void
     }
 
     /** Validation rules */
-    /** Validation rules */
     protected function rules(): array
     {
         return [
