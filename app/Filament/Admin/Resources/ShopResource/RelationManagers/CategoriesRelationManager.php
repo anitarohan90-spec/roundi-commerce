@@ -13,6 +13,7 @@ use Filament\Tables\Table;
 use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Actions\DeleteAction;
+
 class CategoriesRelationManager extends BaseRelationManager
 {
     protected static string $relationship = 'categories';
@@ -20,8 +21,25 @@ class CategoriesRelationManager extends BaseRelationManager
     public function form(Form $form): Form
     {
         return $form->schema([
-            TextInput::make('name')->required(),
-            Textarea::make('slug')->columnSpanFull(),
+            TextInput::make('name')
+                ->required()
+                ->unique(
+                    table: 'categories',
+                    column: 'name',
+                    ignoreRecord: true,
+                    modifyRuleUsing: fn($rule) => $rule->where('shop_id', $this->getOwnerRecord()->id)
+                )
+                ->maxLength(255),
+
+            TextInput::make('slug')
+    ->required()
+    ->unique(
+        table: 'categories',
+        column: 'slug',
+        ignoreRecord: true,
+        modifyRuleUsing: fn($rule) => $rule->where('shop_id', $this->getOwnerRecord()->id)
+    ),
+
             Select::make('category_id')->relationship('parentCategory', 'name'),
         ]);
     }
@@ -32,14 +50,13 @@ class CategoriesRelationManager extends BaseRelationManager
             Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('slug')->limit(50),
             Tables\Columns\TextColumn::make('created_at')->dateTime(),
-        ])// 👇 Add these actions
-        ->headerActions([
-            CreateAction::make(), // Adds the "New Product" button
-        ])
-        ->actions([
-            EditAction::make(),   // Adds the "Edit" button to each row
-            DeleteAction::make(), // Adds the "Delete" button to each row
-        ]);
+        ]) // 👇 Add these actions
+            ->headerActions([
+                CreateAction::make(), // Adds the "New Product" button
+            ])
+            ->actions([
+                EditAction::make(),   // Adds the "Edit" button to each row
+                DeleteAction::make(), // Adds the "Delete" button to each row
+            ]);
     }
 }
-

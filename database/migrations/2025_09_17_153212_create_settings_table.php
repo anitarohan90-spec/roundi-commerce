@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('shop_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('shop_id')->nullable()->cascadeOnDelete();
             $table->string('key');
             $table->text('value')->nullable();
             $table->timestamps();
