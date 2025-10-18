@@ -104,11 +104,6 @@ class ShopResource extends BaseResource
                 // V V V CHANGE THIS LINE V V V
                 ->url(fn(Shop $record): string => route('shop.show', ['shop' => $record->slug]))
                 ->openUrlInNewTab(),
-                // Action::make('view_public')
-                //     ->label('View Public Page')
-                //     ->icon('heroicon-o-link')
-                //     ->url(fn(Shop $record): string => route('shop.public.show', ['shop' => $record->slug]))
-                //     ->openUrlInNewTab(),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
