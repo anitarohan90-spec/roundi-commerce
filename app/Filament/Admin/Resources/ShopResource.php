@@ -95,13 +95,20 @@ class ShopResource extends BaseResource
                     ->sortable(),
             ])
             ->filters([])
+
             ->actions([
                 // ✅ Add this action to view the public shop page
                 Action::make('view_public')
-                    ->label('View Public Page')
-                    ->icon('heroicon-o-link')
-                    ->url(fn(Shop $record): string => route('shop.public.show', ['shop' => $record->slug]))
-                    ->openUrlInNewTab(),
+                ->label('View Public Page')
+                ->icon('heroicon-o-link')
+                // V V V CHANGE THIS LINE V V V
+                ->url(fn(Shop $record): string => route('shop.show', ['shop' => $record->slug]))
+                ->openUrlInNewTab(),
+                // Action::make('view_public')
+                //     ->label('View Public Page')
+                //     ->icon('heroicon-o-link')
+                //     ->url(fn(Shop $record): string => route('shop.public.show', ['shop' => $record->slug]))
+                //     ->openUrlInNewTab(),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

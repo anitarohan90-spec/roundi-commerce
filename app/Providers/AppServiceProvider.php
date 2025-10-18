@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
             $tenant = app(TenantService::class);
 
             if (Auth::check() && Auth::user()->role === 'shop_owner') {
-                $tenant->setTenant(Auth::user()->shop);
+                $tenant->getTenant();
             }
         });
     }

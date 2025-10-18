@@ -17,25 +17,36 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        // 1. Build the dynamic brand name
-        $baseName = config('app.name');
-        $slug = request()->route('slug');
-
-        // Use a ternary operator for a cleaner assignment
-        $brandName = $slug ? "{$baseName} " . ucfirst($slug) : $baseName;
-
-        // 2. Return the fully configured panel in a single chain
+        // 1. Return the fully configured panel in a single chain
         return $panel
             ->default()
             ->id('admin')
             ->path('admin')
             ->login()
             ->profile()
-            ->brandName($brandName) // The dynamic name is now part of the main configuration
+            // 2. PASS A CLOSURE to brandName()
+            ->brandName(function () {
+                $baseName = config('app.name');
+                $record = request()->route('record'); // Get the route parameter
+
+                // Check if we are on a shop page and $record is a Shop model
+                if ($record instanceof \App\Models\Shop) {
+                    return "{$baseName} " . ucfirst($record->name);
+                }
+
+                // Check if it's a string (maybe a slug on a create page? less likely)
+                if (is_string($record)) {
+                    return "{$baseName} " . ucfirst($record);
+                }
+
+                // Fallback for Dashboard, List pages, etc.
+                return $baseName;
+            })
             ->authGuard('admin')
             ->colors(['primary' => Color::Amber])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\\Filament\\Admin\\Resources')
@@ -76,4 +87,3 @@ class AdminPanelProvider extends PanelProvider
         ];
     }
 }
-

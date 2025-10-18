@@ -29,12 +29,8 @@ class ShopPanelProvider extends PanelProvider
             ->path('manage')
             ->authGuard('shop')
             ->login(Login::class)
-
-
             // We tell Filament that a User has a 'shops' relationship
-            ->tenant(Shop::class, 'slug', 'shops') // [!changed]
-            // ->tenant(Shop::class, slugAttribute: 'slug')
-
+            ->tenant(Shop::class, 'slug', 'shops') 
             // ✅ Use Filament's helper to get the tenant's name.
             ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name'))
             ->colors([
