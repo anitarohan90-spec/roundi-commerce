@@ -63,8 +63,8 @@ class ShopPanelProvider extends PanelProvider
                 NavigationItem::make('View My Shop')
                     ->url(fn() => Filament::getTenant()?->publicUrl(), shouldOpenInNewTab: true)
                     ->icon('heroicon-o-building-storefront')
-                    // ->group('Shop') // Optional: to group it with your other shop link
-                    ->sort(-1) // Show it *before* the "My Shop" (edit) link
+                    // ->group('App Settings') // Optional: to group it with your other shop link
+                    ->sort(2) // Show it *before* the "My Shop" (edit) link
                     ->visible(fn() => (bool) Filament::getTenant()),
             ])
             ->authMiddleware([
