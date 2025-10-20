@@ -19,12 +19,10 @@ use App\Models\Order;
 Broadcast::channel('App.Models.User.{id}', fn ($user, $id) =>
     (int) $user->id === (int) $id
 );
-
 Broadcast::channel('shop.{shopId}.categories', function ($user, $shopId) {
     // Make sure the authenticated user owns the shop they're trying to listen to.
     return (int) $user->shop_id === (int) $shopId;
 });
-
 Broadcast::channel('orders.{orderId}', fn ($user, $orderId) =>
     Order::where('id', $orderId)->where('user_id', $user->id)->exists()
 );

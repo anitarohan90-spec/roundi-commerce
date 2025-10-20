@@ -16,7 +16,7 @@ class Http
     public static function client(array $opts = []): Client
     {
         return new Client(array_merge([
-            'timeout' => 15,
+            'timeout' => 30,
             'verify'  => true, // set false only in sandbox if you must
         ], $opts));
     }
