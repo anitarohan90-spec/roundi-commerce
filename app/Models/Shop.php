@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+// use Filament\Models\Contracts\HasTenancy; // [!removed: interface does not exist]
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -18,17 +19,18 @@ class Shop extends Model
         'owner_id',
         'settings',
         'subdomain',
-        'expires_at',
         'domain',
         'address',
         'phone',
         'is_active',
+        'expires_at',
     ];
 
     protected $casts = [
         'settings' => 'array',
         'expires_at' => 'datetime',
     ];
+
 
     public function getTenantKeyName(): string
     {
@@ -188,5 +190,18 @@ class Shop extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+     /**
+     * 🌐 Helper to get the public storefront URL of the shop.
+     */
+    /**
+     * Get the public-facing URL for the shop.
+     */
+    public function publicUrl(): string
+    {
+        // This assumes your public route is named 'shop.show'
+        // and takes the shop's slug as a parameter.
+        return route('shop.show', ['shop' => $this->slug]);
     }
 }

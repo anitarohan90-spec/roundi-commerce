@@ -94,6 +94,9 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
         };
     }
 
+  
+
+
     // --- Role Check Helpers ---
 
     public function isSuperAdmin(): bool

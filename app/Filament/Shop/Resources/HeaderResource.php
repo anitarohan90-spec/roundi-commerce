@@ -6,7 +6,9 @@ use App\Filament\BaseResource;
 use App\Filament\Shop\Resources\HeaderResource\Pages;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
+use Filament\Tables\Actions\Action;
 use App\Models\Header;
+use App\Models\Shop;
 use Filament\Forms;
 use Filament\Tables;
 
@@ -72,6 +74,7 @@ class HeaderResource extends BaseResource
                 Tables\Columns\TextColumn::make('address'),
             ])
             ->actions([
+                
                 Tables\Actions\EditAction::make(),
             ]);
     }

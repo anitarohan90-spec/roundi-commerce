@@ -8,6 +8,7 @@ use Filament\Facades\Filament; // [!add]
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -30,7 +31,7 @@ class ShopPanelProvider extends PanelProvider
             ->authGuard('shop')
             ->login(Login::class)
             // We tell Filament that a User has a 'shops' relationship
-            ->tenant(Shop::class, 'slug', 'shops') 
+            ->tenant(Shop::class, 'slug', 'shops')
             // ✅ Use Filament's helper to get the tenant's name.
             ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name'))
             ->colors([
@@ -56,6 +57,15 @@ class ShopPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+            ])
+            // 👇 ADD THIS CODE BLOCK
+            ->navigationItems([
+                NavigationItem::make('View My Shop')
+                    ->url(fn() => Filament::getTenant()?->publicUrl(), shouldOpenInNewTab: true)
+                    ->icon('heroicon-o-building-storefront')
+                    // ->group('Shop') // Optional: to group it with your other shop link
+                    ->sort(-1) // Show it *before* the "My Shop" (edit) link
+                    ->visible(fn() => (bool) Filament::getTenant()),
             ])
             ->authMiddleware([
                 Authenticate::class,

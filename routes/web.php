@@ -21,8 +21,19 @@ use App\Livewire\SearchProducts;
 // Route::get('/',function   [ShopController::class, 'home'])->name('home');
 Route::get('/', function () { return view('pages.home');})->name('pages.home');
 
+$adminPanelPath = 'admin';
+$shopPanelPath  = 'manage';
+
+Route::get('{shop:slug}', [ShopController::class, 'show'])
+    ->name('shop.show')
+    ->where('shop', '^(?!' . $adminPanelPath . '|' . $shopPanelPath . ').+');
+// The regex means:
+// ^(?!...) -> Start of string, not followed by
+// 'admin|manage' -> 'admin' OR 'manage'
+// .+ -> followed by one or more characters
+
 // 🏪 Individual shop landing page
-Route::get('{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
+// Route::get('{shop:slug}', [ShopController::class, 'show'])->name('shop.show');
 
 
 // 3. OTHER SPECIFIC ROUTES: These should follow the non-parameterized routes
