@@ -20,6 +20,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use App\Filament\Shop\Resources\ShopResource; // [!add]
 
 class ShopPanelProvider extends PanelProvider
 {
@@ -33,9 +34,12 @@ class ShopPanelProvider extends PanelProvider
             // We tell Filament that a User has a 'shops' relationship
             ->tenant(Shop::class, 'slug', 'shops')
             // ✅ Use Filament's helper to get the tenant's name.
-            ->brandName(fn () => Filament::getTenant()?->name ?? config('app.name'))
+            ->brandName(fn() => Filament::getTenant()?->name ?? config('app.name'))
             ->colors([
                 'primary' => Color::Emerald,
+            ])
+            ->resources([
+                ShopResource::class,
             ])
             ->discoverResources(in: app_path('Filament/Shop/Resources'), for: 'App\\Filament\\Shop\\Resources')
             ->discoverPages(in: app_path('Filament/Shop/Pages'), for: 'App\\Filament\\Shop\\Pages')

@@ -49,11 +49,18 @@ class ShopResource extends Resource
         ];
     }
 
+
+    /**
+     * ✅ When clicking the “Manage” link in the sidebar,
+     * redirect to /manage/{slug}/dashboard
+     */
     public static function getNavigationUrl(): string
     {
-        // Points to the new, simple route
-        return url('manage/shop/edit');
+        $tenant = Filament::getTenant();
+
+        return url("manage/{$tenant->slug}/dashboard");
     }
+
 
     /**
      * 🧮 Only allow viewing the shop if the user has a tenant.
