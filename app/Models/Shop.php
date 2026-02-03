@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-// use Filament\Models\Contracts\HasTenancy; // [!removed: interface does not exist]
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -198,7 +197,7 @@ class Shop extends Model
                 $shop->slug = Str::slug($shop->name);
             }
         });
-        
+
         static::created(function ($shop) {
             $defaultCategories = ['Home & Fashion', 'Books', 'Sports', 'Electronics'];
 
