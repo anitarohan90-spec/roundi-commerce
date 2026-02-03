@@ -13,10 +13,12 @@ use App\Http\Controllers\OrderController;
 use App\Livewire\ProductShow;
 use Livewire\Volt\Volt;
 use App\Livewire\SearchProducts;
+use App\Livewire\StartPage;
 
 
 // 🌐 Global landing page (no tenant/shop)
-Route::get('/', function () { return view('pages.home');})->name('pages.home');
+Route::get('/', StartPage::class);
+Route::get('/r', function () { return view('pages.home');})->name('pages.home');
 $adminPanelPath = 'admin';
 $shopPanelPath  = 'manage';
 Route::get('{shop:slug}', [ShopController::class, 'show'])
