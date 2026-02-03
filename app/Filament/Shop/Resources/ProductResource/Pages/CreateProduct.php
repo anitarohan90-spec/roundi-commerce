@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Shop\Resources\ProductResource\Pages;
 
 use App\Events\ProductUpdated;
@@ -13,7 +14,7 @@ class CreateProduct extends CreateRecord
      * Dispatch the cart.updated event after a product is created.
      */
     protected function afterSave(): void
-{
-    ProductUpdated::dispatch($this->record); // Pass full model
-}
+    {
+        ProductUpdated::dispatch($this->record); // Pass full model
+    }
 }

@@ -9,10 +9,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 class Shop extends Model
 {
-    use HasFactory;
+    use HasFactory, HasSlug;
     protected $fillable = [
         'name',
         'slug',
@@ -30,6 +32,20 @@ class Shop extends Model
         'settings' => 'array',
         'expires_at' => 'datetime',
     ];
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Slug Configuration
+    |--------------------------------------------------------------------------
+    */
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('name')
+            ->saveSlugsTo('slug')
+            ->doNotGenerateSlugsOnUpdate();
+    }
 
 
     public function getTenantKeyName(): string
@@ -175,6 +191,14 @@ class Shop extends Model
 
     protected static function booted()
     {
+        parent::booted();
+
+        static::creating(function ($shop) {
+            if (empty($shop->slug)) {
+                $shop->slug = Str::slug($shop->name);
+            }
+        });
+        
         static::created(function ($shop) {
             $defaultCategories = ['Home & Fashion', 'Books', 'Sports', 'Electronics'];
 
@@ -192,7 +216,7 @@ class Shop extends Model
         return 'slug';
     }
 
-     /**
+    /**
      * 🌐 Helper to get the public storefront URL of the shop.
      */
     /**

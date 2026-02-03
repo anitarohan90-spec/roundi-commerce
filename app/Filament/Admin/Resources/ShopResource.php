@@ -37,10 +37,10 @@ class ShopResource extends BaseResource
                 ->unique(ignoreRecord: true)
                 ->maxLength(255),
 
-            Forms\Components\TextInput::make('slug')
-                ->required()
-                ->unique(ignoreRecord: true)
-                ->maxLength(255),
+            // Forms\Components\TextInput::make('slug')
+            //     ->required()
+            //     ->unique(ignoreRecord: true)
+            //     ->maxLength(255),
 
             Forms\Components\Select::make('owner_id')
                 ->relationship('owner', 'name')
