@@ -1,7 +1,7 @@
  <div
     class="cursor-pointer bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition duration-300"
 
-    {{-- NEW: Clicking the card itself now adds the item with qty 1, not opening a modal --}}
+    NEW: Clicking the card itself now adds the item with qty 1, not opening a modal
     wire:click="$dispatch('cart:add', { productId: {{ $product->id }}, qty: 1 })"
 >
 
@@ -23,9 +23,6 @@
             <span class="text-md md:text-lg font-bold text-gray-900">
                 KSH {{ number_format($product->unit_price, 2) }}
             </span>
-
-            {{-- NEW: Clicking the button also adds the item with qty 1 --}}
-            {{-- wire:click.stop prevents the event from propagating to the parent div's wire:click --}}
             <button
                 wire:click.stop="$dispatch('cart:add', { productId: {{ $product->id }}, qty: 1 })"
                 class="bg-black hover:bg-gray-700 text-white px-4 py-2 md:px-5 md:py-2.5 rounded-xl font-normal text-sm md:text-base transition-colors duration-300">
@@ -34,13 +31,6 @@
         </div>
     </div>
 </div>
-
-
-
-
-
-
-
 
 
 

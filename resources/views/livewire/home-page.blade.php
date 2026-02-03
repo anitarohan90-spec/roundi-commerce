@@ -44,6 +44,7 @@
                                 @foreach ($category->products as $product)
                                     <livewire:product-card :shop="$shop" :product="$product" :key="'all-product-' . $product->id" />
                                 @endforeach
+
                             </div>
                         </div>
                     @endforeach

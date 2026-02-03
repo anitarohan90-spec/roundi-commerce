@@ -17,13 +17,11 @@ use App\Livewire\StartPage;
 
 
 // 🌐 Global landing page (no tenant/shop)
-Route::get('/', StartPage::class);
+// Root redirect
+Route::get('/', fn () => redirect('/alices-mini-mart'));
 Route::get('/r', function () { return view('pages.home');})->name('pages.home');
-$adminPanelPath = 'admin';
-$shopPanelPath  = 'manage';
-Route::get('{shop:slug}', [ShopController::class, 'show'])
-    ->name('shop.show')
-    ->where('shop', '^(?!' . $adminPanelPath . '|' . $shopPanelPath . ').+');
+
+
 // 3. OTHER SPECIFIC ROUTES: These should follow the non-parameterized routes
 Route::get('/search', SearchProducts::class)->name('product.search');
 Route::get('/product/{slug}', ProductShow::class)->name('product.show');
@@ -79,5 +77,14 @@ Route::middleware('web')->group(function () {
     Route::post('/checkout/pay-online', [PaymentController::class, 'payOnline'])->name('checkout.payOnline');
     Route::post('/checkout/pay-offline', [PaymentController::class, 'payOffline'])->name('checkout.payOffline');
 });
+
+$adminPanelPath = 'admin';
+$shopPanelPath  = 'manage';
+Route::get('{shop:slug}', [ShopController::class, 'show'])
+    ->name('shop.show')
+    ->where('shop', '^(?!' . $adminPanelPath . '|' . $shopPanelPath . ').+');
+
+
+
 
 require __DIR__ . '/auth.php';

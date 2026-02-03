@@ -5,7 +5,6 @@ namespace App\Providers;
 use App\Models\{Driver, Order, Customer, Shop};
 use App\Observers\{DriverObserver, OrderObserver, CustomerObserver, ShopObserver};
 use App\Services\TenantService;
-use Filament\Facades\Filament;
 use Filament\Http\Responses\Auth\Contracts\LoginResponse as LoginResponseContract;
 use Filament\Http\Responses\Auth\LoginResponse;
 use Illuminate\Support\Facades\{Auth, File};
