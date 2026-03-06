@@ -27,6 +27,11 @@ class RouteServiceProvider extends ServiceProvider
     {
         $this->configureRateLimiting();
 
+        // Explicit route model binding for Shop
+        Route::bind('shop', function ($value) {
+            return \App\Models\Shop::where('slug', $value)->firstOrFail();
+        });
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

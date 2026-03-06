@@ -11,6 +11,11 @@ class TenantScope implements Scope
 {
     public function apply(Builder $builder, Model $model): void
     {
+        // ✅ Skip scoping for Shop model (it's tenant itself)
+        if ($model instanceof \App\Models\Shop) {
+            return;
+        }
+
         // ✅ 1. Skip scoping during artisan commands (migrations, seeding)
         if (app()->runningInConsole()) {
             return;

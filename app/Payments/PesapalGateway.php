@@ -2,8 +2,10 @@
 namespace App\Payments;
 
 use App\Models\Order;
+use App\Models\Shop;
 use App\Payments\Contracts\PaymentGateway;
 use App\Services\Traits\HandlesTokenErrors;
+use App\Services\TenantService;
 use App\Support\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -14,24 +16,46 @@ class PesapalGateway implements PaymentGateway
 {
     protected string $base;
     protected string $token;
+    protected TenantService $tenantService;
     use HandlesTokenErrors;
 
-    public function __construct()
+    public function __construct(TenantService $tenantService)
     {
-        $this->base = env('PESAPAL_ENV') === 'production'
+        $this->tenantService = $tenantService;
+        $this->base = $this->getBaseUrl();
+        $this->token = $this->accessToken();
+    }
+
+    protected function getBaseUrl(): string
+    {
+        $tenant = $this->tenantService->getTenant();
+        $pesapalEnv = $tenant?->getSetting('pesapal_env', 'sandbox') ?? 'sandbox';
+        
+        return $pesapalEnv === 'production'
             ? 'https://pay.pesapal.com/v3'
             : 'https://cybqa.pesapal.com/pesapalv3'; // sandbox base
+    }
 
-        $this->token = $this->accessToken();
+    protected function getTenantSetting(string $key, $default = null)
+    {
+        $tenant = $this->tenantService->getTenant();
+        return $tenant?->getSetting($key, $default) ?? $default;
     }
 
     protected function accessToken(): string
     {
         try {
+            $consumerKey = $this->getTenantSetting('pesapal_consumer_key');
+            $consumerSecret = $this->getTenantSetting('pesapal_consumer_secret');
+            
+            if (!$consumerKey || !$consumerSecret) {
+                throw new \Exception('Pesapal credentials not configured for this tenant');
+            }
+            
             $res = Http::client()->post($this->base . '/api/Auth/RequestToken', [
                 'json' => [
-                    'consumer_key'    => env('PESAPAL_CONSUMER_KEY'),
-                    'consumer_secret' => env('PESAPAL_CONSUMER_SECRET'),
+                    'consumer_key'    => $consumerKey,
+                    'consumer_secret' => $consumerSecret,
                 ]
             ]);
 
@@ -62,7 +86,7 @@ class PesapalGateway implements PaymentGateway
     protected function ensureIpnId(): string
     {
         try {
-            $ipnUrl = env('PESAPAL_IPN_URL');
+            $ipnUrl = $this->getTenantSetting('pesapal_ipn_url') ?: route('pesapal.ipn');
             $res = Http::client()->post($this->base . '/api/URLSetup/RegisterIPN', [
                 'headers' => ['Authorization' => 'Bearer ' . $this->token],
                 'json' => [
@@ -83,13 +107,14 @@ class PesapalGateway implements PaymentGateway
     {
         try {
             $ipnId = $this->ensureIpnId();
+            $callbackUrl = $this->getTenantSetting('pesapal_callback_url') ?: route('pesapal.callback');
 
             $body = [
                 "id"               => (string) Str::uuid(),
                 "currency"         => "KES",
                 "amount"           => number_format($order->total, 2, '.', ''),
                 "description"      => "Order " . $order->order_number,
-                "callback_url"     => env('PESAPAL_CALLBACK_URL'),
+                "callback_url"     => $callbackUrl,
                 "notification_id"  => $ipnId,
                 "branch"           => "Online",
                 "billing_address"  => [

@@ -1,4 +1,3 @@
-{{-- This is the entire file. It ONLY extends the layout. --}}
 @extends('components.layouts.page-layout')
 
 @section('title', $shop->name)
@@ -10,6 +9,9 @@
     @if($shop->logo_url)
         <meta property="og:image" content="{{ asset($shop->logo_url) }}">
     @endif
+@endsection
+
+@section('content')
     <livewire:home-page :shop="$shop" />
     <livewire:hybrid-cart :shop="$shop" />
     <livewire:site-footer :shop="$shop" />

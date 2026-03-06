@@ -2,8 +2,10 @@
 namespace App\Payments;
 
 use App\Models\Order;
+use App\Models\Shop;
 use App\Payments\Contracts\PaymentGateway;
 use App\Services\Traits\HandlesTokenErrors;
+use App\Services\TenantService;
 use App\Support\Http;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
@@ -14,20 +16,43 @@ use GuzzleHttp\Exception\ServerException;
 class MpesaGateway implements PaymentGateway
 {
     protected string $base;
+    protected TenantService $tenantService;
     use HandlesTokenErrors;
 
-    public function __construct()
+    public function __construct(TenantService $tenantService)
     {
-        $this->base = config('services.mpesa.base', env('MPESA_ENV') === 'production'
+        $this->tenantService = $tenantService;
+        $this->base = $this->getBaseUrl();
+    }
+
+    protected function getBaseUrl(): string
+    {
+        $tenant = $this->tenantService->getTenant();
+        $mpesaEnv = $tenant?->getSetting('mpesa_env', 'sandbox') ?? 'sandbox';
+        
+        return $mpesaEnv === 'production'
             ? 'https://api.safaricom.co.ke'
-            : 'https://sandbox.safaricom.co.ke');
+            : 'https://sandbox.safaricom.co.ke';
+    }
+
+    protected function getTenantSetting(string $key, $default = null)
+    {
+        $tenant = $this->tenantService->getTenant();
+        return $tenant?->getSetting($key, $default) ?? $default;
     }
 
     protected function token(): string
     {
         try {
+            $consumerKey = $this->getTenantSetting('mpesa_consumer_key');
+            $consumerSecret = $this->getTenantSetting('mpesa_consumer_secret');
+            
+            if (!$consumerKey || !$consumerSecret) {
+                throw new \Exception('M-Pesa credentials not configured for this tenant');
+            }
+            
             $res = Http::client()->get($this->base . '/oauth/v1/generate?grant_type=client_credentials', [
-                'auth' => [env('MPESA_CONSUMER_KEY'), env('MPESA_CONSUMER_SECRET')],
+                'auth' => [$consumerKey, $consumerSecret],
             ]);
 
             $data = json_decode($res->getBody(), true);
@@ -45,23 +70,37 @@ class MpesaGateway implements PaymentGateway
 
     protected function stkPassword(string $timestamp): string
     {
-        return base64_encode(env('MPESA_SHORTCODE') . env('MPESA_PASSKEY') . $timestamp);
+        $shortcode = $this->getTenantSetting('mpesa_shortcode');
+        $passkey = $this->getTenantSetting('mpesa_passkey');
+        
+        if (!$shortcode || !$passkey) {
+            throw new \Exception('M-Pesa shortcode or passkey not configured for this tenant');
+        }
+        
+        return base64_encode($shortcode . $passkey . $timestamp);
     }
 
     public function initiate(Order $order, array $payload = []): array
     {
         try {
             $timestamp = Carbon::now()->format('YmdHis');
+            $shortcode = $this->getTenantSetting('mpesa_shortcode');
+            $callbackUrl = $this->getTenantSetting('mpesa_callback_url');
+            
+            if (!$shortcode) {
+                throw new \Exception('M-Pesa shortcode not configured for this tenant');
+            }
+            
             $body = [
-                "BusinessShortCode" => env('MPESA_SHORTCODE'),
+                "BusinessShortCode" => $shortcode,
                 "Password"          => $this->stkPassword($timestamp),
                 "Timestamp"         => $timestamp,
                 "TransactionType"   => "CustomerPayBillOnline",
                 "Amount"            => (int) round($order->total),
                 "PartyA"            => $payload['phone'], // 2547XXXXXXXX
-                "PartyB"            => env('MPESA_SHORTCODE'),
+                "PartyB"            => $shortcode,
                 "PhoneNumber"       => $payload['phone'],
-                "CallBackURL"       => env('MPESA_CALLBACK_URL'),
+                "CallBackURL"       => $callbackUrl ?: route('mpesa.callback'),
                 "AccountReference"  => $order->order_number,
                 "TransactionDesc"   => "Order " . $order->order_number,
             ];

@@ -53,6 +53,11 @@ class Shop extends Model
     }
 
 
+    /**
+     * Get the route key for the model.
+     */
+    
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'owner_id');

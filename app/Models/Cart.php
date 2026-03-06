@@ -11,7 +11,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Cart extends Model
 {
     use HasFactory,BelongsToShop;
-    protected $fillable = ['session_id', 'user_id'];
+
+    // app/Models/Cart.php
+protected $fillable = ['user_id', 'session_id', 'shop_id'];
     /** * User who owns this cart (nullable for guests). */ public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

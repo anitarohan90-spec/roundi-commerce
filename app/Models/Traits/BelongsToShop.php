@@ -15,8 +15,8 @@ trait BelongsToShop
 
         // ✅ Automatically set shop_id when creating new model
         static::creating(function (Model $model) {
-            // Skip during console (e.g., seeding)
-            if (app()->runningInConsole()) {
+            // Skip during console (e.g., seeding) unless explicitly set
+            if (app()->runningInConsole() && !isset($model->shop_id)) {
                 return;
             }
 

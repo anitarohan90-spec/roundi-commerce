@@ -21,10 +21,12 @@ class DatabaseSeeder extends Seeder
             CustomerSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
-            // 5. Finally, create Orders, which depend on all of the above.
+            // 5. Create tenant-isolated carts
+            TenantCartSeeder::class,
+            // 6. Finally, create Orders, which depend on all of the above.
             OrderSeeder::class,
             OrderItemSeeder::class,
-            // 6. Global/Theme data
+            // 7. Global/Theme data
             NavigationLogoHeaderSeeder::class,
             HeaderSeeder::class,
             SettingSeeder::class,

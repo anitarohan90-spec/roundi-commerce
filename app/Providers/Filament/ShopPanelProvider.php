@@ -4,7 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Shop\Pages\Auth\Login;
 use App\Models\Shop;
-use Filament\Facades\Filament; // [!add]
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -20,7 +20,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use App\Filament\Shop\Resources\ShopResource; // [!add]
+use App\Filament\Shop\Resources\ShopResource;
 
 class ShopPanelProvider extends PanelProvider
 {
@@ -67,7 +67,6 @@ class ShopPanelProvider extends PanelProvider
                 NavigationItem::make('View My Shop')
                     ->url(fn() => Filament::getTenant()?->publicUrl(), shouldOpenInNewTab: true)
                     ->icon('heroicon-o-building-storefront')
-                    // ->group('App Settings') // Optional: to group it with your other shop link
                     ->sort(2) // Show it *before* the "My Shop" (edit) link
                     ->visible(fn() => (bool) Filament::getTenant()),
             ])

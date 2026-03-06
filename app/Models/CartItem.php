@@ -15,7 +15,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CartItem extends Model
 {
     use HasFactory, BelongsToShop;
-    protected $fillable = ['cart_id', 'product_id', 'qty', 'unit_price', 'subtotal',];
+    protected $fillable = [
+        'cart_id', 
+        'product_id', 
+        'shop_id', // Ensure this is included
+        'qty', 
+        'unit_price', 
+        'subtotal',
+        'guest_cart_token',
+        'line_total',
+        'tax_amount',
+        'tax_rate',
+        'discount_amount'
+    ];
+
+
     protected $casts = ['qty' => 'decimal:2', 'unit_price' => 'decimal:2', 'subtotal' => 'decimal:2',]; /* |-------------------------------------------------------------------------- | Relationships |-------------------------------------------------------------------------- */
     public function cart(): BelongsTo
     {

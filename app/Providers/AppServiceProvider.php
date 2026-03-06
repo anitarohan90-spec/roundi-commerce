@@ -17,11 +17,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // app/Providers/AppServiceProvider.php
         // Use custom Filament login response
         $this->app->bind(LoginResponseContract::class, LoginResponse::class);
 
-        // TenantService must be resolved as a singleton
+
+
         $this->app->singleton(TenantService::class);
+        $this->app->singleton(\App\Services\CartService::class);
     }
 
     /**
