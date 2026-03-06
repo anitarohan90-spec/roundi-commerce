@@ -12,8 +12,6 @@ class TenantService
 
     public function resolveTenant(): ?Shop
     {
-        if ($this->tenant) return $this->tenant;
-
         // 1. Try the route parameter (for page loads)
         $slug = request()->route('tenant') ?? request()->route('shop');
 
@@ -27,12 +25,21 @@ class TenantService
             $slug = request()->segment(2);
         }
 
+        // Clear session and cached tenant if we have a different slug
+        $currentSlug = session('active_tenant_slug');
+        if ($currentSlug && $currentSlug !== $slug) {
+            session()->forget('active_tenant_slug');
+            session()->forget('active_tenant_id');
+            $this->tenant = null;
+        }
+
         if (is_string($slug)) {
             $this->tenant = Shop::where('slug', $slug)->first();
 
             // Save it so Livewire can find it in the next request
             if ($this->tenant) {
                 session(['active_tenant_slug' => $slug]);
+                session(['active_tenant_id' => $this->tenant->id]);
             }
         }
 

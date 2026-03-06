@@ -2251,3 +2251,34 @@ DETAIL:  Key (shop_id, name)=(2, Home & Fashion) already exists. at C:/projects/
 [2026-03-06 20:55:42] local.WARNING: Tried to add a non-existent product: ID 25  
 [2026-03-06 20:55:42] local.INFO: HybridCart::render - cart items count {"count":1} 
 [2026-03-06 20:55:42] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"1.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:02:52] local.ERROR: Tenant Mismatch: {"product_shop":1,"active_tenant":4} 
+[2026-03-06 21:02:52] local.ERROR: Tenant Mismatch: {"product_shop":2,"active_tenant":4} 
+[2026-03-06 21:02:52] local.ERROR: Tenant Mismatch: {"product_shop":3,"active_tenant":4} 
+[2026-03-06 21:03:17] local.ERROR: Tenant Mismatch: {"product_shop":1,"active_tenant":4} 
+[2026-03-06 21:03:17] local.ERROR: Tenant Mismatch: {"product_shop":2,"active_tenant":4} 
+[2026-03-06 21:03:17] local.ERROR: Tenant Mismatch: {"product_shop":3,"active_tenant":4} 
+[2026-03-06 21:04:18] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-03-06 21:04:30] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:04:30] local.INFO: HybridCart::render - item 0 {"id":24,"product_id":25,"product_name":" Pro","qty":"1.00","unit_price":"12990.00","subtotal":"12990.00"} 
+[2026-03-06 21:04:44] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:04:44] local.INFO: HybridCart::render - item 0 {"id":24,"product_id":25,"product_name":" Pro","qty":"1.00","unit_price":"12990.00","subtotal":"12990.00"} 
+[2026-03-06 21:04:57] local.INFO: HybridCart::render - cart items count {"count":2} 
+[2026-03-06 21:04:57] local.INFO: HybridCart::render - item 0 {"id":24,"product_id":25,"product_name":" Pro","qty":"1.00","unit_price":"12990.00","subtotal":"12990.00"} 
+[2026-03-06 21:04:57] local.INFO: HybridCart::render - item 1 {"id":25,"product_id":28,"product_name":"Dell XPS 17 Laptop","qty":"1.00","unit_price":"2199.00","subtotal":"2199.00"} 
+[2026-03-06 21:05:07] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:07] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"1.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:09] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:09] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"2.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:12] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:12] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"3.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:14] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:14] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"4.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:16] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:16] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"5.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:21] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:21] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"5.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:27] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-03-06 21:05:27] local.INFO: HybridCart::render - item 0 {"id":21,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"5.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-03-06 21:05:33] local.INFO: HybridCart::render - cart items count {"count":2} 
+[2026-03-06 21:05:33] local.INFO: HybridCart::render - item 0 {"id":24,"product_id":25,"product_name":" Pro","qty":"1.00","unit_price":"12990.00","subtotal":"12990.00"} 
+[2026-03-06 21:05:33] local.INFO: HybridCart::render - item 1 {"id":25,"product_id":28,"product_name":"Dell XPS 17 Laptop","qty":"1.00","unit_price":"2199.00","subtotal":"2199.00"} 
