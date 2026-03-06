@@ -19,7 +19,7 @@ class ProductResource extends BaseResource
 {
     protected static ?string $model = Product::class;
     // 👇 ADD THIS LINE
-    protected static ?string $tenantOwnershipRelationshipName = 'shop'; 
+    protected static ?string $tenantOwnershipRelationshipName = 'shop';
 
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
     protected static ?string $navigationGroup = 'Shop';
@@ -48,15 +48,14 @@ class ProductResource extends BaseResource
             ->columns(self::getTableColumns())
             ->filters([])
             ->actions([
-            Tables\Actions\ViewAction::make(),
-            Tables\Actions\EditAction::make(),
-        ])
-        ->bulkActions([
-            Tables\Actions\DeleteBulkAction::make(),
-            ExportBulkAction::make()
-                ->exporter(ProductsExporter::class),
-        ]);
-
+                Tables\Actions\ViewAction::make(),
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\DeleteBulkAction::make(),
+                ExportBulkAction::make()
+                    ->exporter(ProductsExporter::class),
+            ]);
     }
 
     protected static function getMainFormSchema(): array
@@ -119,26 +118,7 @@ class ProductResource extends BaseResource
                         ->label('Featured')
                         ->inline(false),
 
-                    // ✅ New featured fields
-                    // Forms\Components\TextInput::make('featured_title')
-                    //     ->label('Featured Section Title')
-                    //     ->maxLength(255),
 
-                    // Forms\Components\RichEditor::make('featured_sub_title')
-                    //     ->label('Featured Section Subtitle')
-                    //     ->toolbarButtons([
-                    //         'bold',
-                    //         'italic',
-                    //         'link',
-                    //     ]),
-
-                    // Forms\Components\TextInput::make('product_title')
-                    //     ->label('Product Section Title ')
-                    //     ->maxLength(255),
-
-                    // Forms\Components\Toggle::make('is_featured')
-                    //     ->label('Featured')
-                    //     ->inline(false),
                 ]),
         ];
     }
@@ -179,17 +159,11 @@ class ProductResource extends BaseResource
                     FeaturedProductsUpdated::dispatch();
                 }),
 
-            // Tables\Columns\TextColumn::make('product_title')
-            //     ->label('Product Section Title ')
-            //     ->sortable()
-            //     ->limit(30),
-
-            // Tables\Columns\TextColumn::make('featured_title')
-            //     ->label('Featured Section Title')
-            //     ->limit(30),
-            // Tables\Columns\TextColumn::make('featured_sub_title')
-            //     ->label('Featured Section Subtitle')
-            //     ->limit(30),
+            Tables\Columns\ImageColumn::make('image')
+                ->label('Image')
+                ->disk('public') // Keep this
+                ->circular()
+                ->height(60),
 
 
             Tables\Columns\TextColumn::make('created_at')
@@ -217,16 +191,11 @@ class ProductResource extends BaseResource
     }
 
     public static function getPages(): array
-{
-    return [
-        'index' => Pages\ListProducts::route('/'),
-        'create' => Pages\CreateProduct::route('/create'),
-        'edit' => Pages\EditProduct::route('/{record}/edit'),
-    ];
-}
-
-
-
-
-
+    {
+        return [
+            'index' => Pages\ListProducts::route('/'),
+            'create' => Pages\CreateProduct::route('/create'),
+            'edit' => Pages\EditProduct::route('/{record}/edit'),
+        ];
+    }
 }
