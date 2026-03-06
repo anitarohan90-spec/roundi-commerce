@@ -161,7 +161,7 @@ class ProductResource extends BaseResource
 
             Tables\Columns\ImageColumn::make('image')
                 ->label('Image')
-                ->disk('public') // Keep this
+                ->defaultImageUrl(url('/images/default-product.png'))
                 ->circular()
                 ->height(60),
 

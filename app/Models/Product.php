@@ -95,7 +95,7 @@ class Product extends ShopModel
     public function getImageUrlAttribute(): string
     {
         return $this->image
-            ? Storage::url($this->image)
+            ? Storage::disk('public')->url($this->image)
             : asset('images/default-product.png');
     }
 }
