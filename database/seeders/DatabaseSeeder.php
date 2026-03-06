@@ -3,36 +3,59 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-// Removed unused 'Pest\ArchPresets\Custom' import for a cleaner file
-// Removed unused 'App\Livewire\SiteFooter' import
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Seed the application's database.
+     */
     public function run(): void
     {
         $this->call([
-            // 1. Create Admins and basic Users first.
-            UserSeeder::class,
-            // 2. Create the Shop Owners.
-            ShopOwnerSeeder::class,
-            // 3. Create the Shops and assign the owners from the step above.
-            ShopSeeder::class,
-            // 4. Create shop-specific data like categories and products.
-            CustomerSeeder::class,
-            CategorySeeder::class,
-            ProductSeeder::class,
-            // 5. Create tenant-isolated carts
-            TenantCartSeeder::class,
-            // 6. Finally, create Orders, which depend on all of the above.
-            OrderSeeder::class,
-            OrderItemSeeder::class,
-            // 7. Global/Theme data
+            /*
+            |--------------------------------------------------------------------------
+            | 1. FOUNDATION: Users, Owners, and Shops
+            |--------------------------------------------------------------------------
+            | These must come first because everything else links to a User or a Shop.
+            */
+            UserSeeder::class,      // System Admins/Staff
+            ShopOwnerSeeder::class, // Creates Owners and their Shops
+            ShopSeeder::class,      // Additional Shops if not created in OwnerSeeder
+            CustomerSeeder::class,  // Users with the 'customer' role
+
+            /*
+            |--------------------------------------------------------------------------
+            | 2. SHOP CONFIGURATION: Themes & Settings
+            |--------------------------------------------------------------------------
+            | Now that Shops exist, we set up their specific "Look & Feel".
+            */
+            SettingSeeder::class,
             NavigationLogoHeaderSeeder::class,
             HeaderSeeder::class,
-            SettingSeeder::class,
             SiteFooterSeeder::class,
             BackgroundColorSeeder::class,
             MarqueeMessageSeeder::class,
+
+            /*
+            |--------------------------------------------------------------------------
+            | 3. CATALOG: Categories & Products
+            |--------------------------------------------------------------------------
+            | Products require a Shop ID and a Category ID.
+            */
+            CategorySeeder::class,
+            ProductSeeder::class,
+
+            /*
+            |--------------------------------------------------------------------------
+            | 4. TRANSACTIONS: Carts & Orders
+            |--------------------------------------------------------------------------
+            | Orders require a Customer (User), a Shop, and Products to exist first.
+            */
+            TenantCartSeeder::class,
+            OrderSeeder::class,
+            OrderItemSeeder::class,
         ]);
+
+        $this->command->info('🚀 All systems go: Raondi Commerce database seeded successfully!');
     }
 }

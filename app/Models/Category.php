@@ -63,10 +63,19 @@ class Category extends ShopModel
     | Slug
     |--------------------------------------------------------------------------
     */
+    // public function getSlugOptions(): SlugOptions
+    // {
+    //     return SlugOptions::create()
+    //         ->generateSlugsFrom('name')
+    //         ->saveSlugsTo('slug');
+    // }
+
     public function getSlugOptions(): SlugOptions
     {
         return SlugOptions::create()
             ->generateSlugsFrom('name')
-            ->saveSlugsTo('slug');
+            ->saveSlugsTo('slug')
+            // ✅ Add this to allow the same slug in different shops
+            ->extraScope(fn($builder) => $builder->where('shop_id', $this->shop_id));
     }
 }

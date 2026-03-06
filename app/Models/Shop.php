@@ -228,8 +228,7 @@ class Shop extends Model
      */
     public function publicUrl(): string
     {
-        // This assumes your public route is named 'shop.show'
-        // and takes the shop's slug as a parameter.
-        return route('shop.show', ['shop' => $this->slug]);
+        // Fixed: Use correct route name from our refactored routes
+        return route('tenant.shop.show', ['tenant' => $this->slug]);
     }
 }

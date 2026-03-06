@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Shop;
 use App\Services\TenantService;
+use Illuminate\Support\Facades\Auth;
 
 class ShopController extends Controller
 {
@@ -20,4 +21,15 @@ class ShopController extends Controller
 
         return view('shop.show', compact('shop'));
     }
+
+    public function index()
+{
+    $this->authorize('viewAny', Shop::class);
+
+    $shops = Auth::user()->role === 'admin' 
+        ? Shop::all() 
+        : Shop::where('owner_id', Auth::id())->get();
+
+    return view('shops.index', compact('shops'));
+}
 }

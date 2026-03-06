@@ -8,23 +8,38 @@ use App\Models\Shop;
 
 class SiteFooterSeeder extends Seeder
 {
-    public function run(): void
-    {
-        $shops = Shop::all();
 
-        foreach ($shops as $shop) {
-            SiteFooter::updateOrCreate(
-                ['shop_id' => $shop->id],
-                [
-                    'logo'        => 'footers/ribaru-mins.svg',
-                    'link'        => url('/'),
-                    'footer_text' => 'Terms of Service',
-                ]
-            );
-        }
+// SiteFooterSeeder.php
+public function run(): void
+{
+    Shop::all()->each(function ($shop) {
+        SiteFooter::updateOrCreate(
+            ['shop_id' => $shop->id],
+            [
+                'logo'        => 'footers/ribaru-mins.svg',
+                'link'        => url('/'),
+                'footer_text' => 'Terms of Service',
+            ]
+        );
+    });
+}
+    // public function run(): void
+    // {
+    //     $shops = Shop::all();
 
-        $this->command->info('Site footers seeded per shop.');
-    }
+    //     foreach ($shops as $shop) {
+    //         SiteFooter::updateOrCreate(
+    //             ['shop_id' => $shop->id],
+    //             [
+    //                 'logo'        => 'footers/ribaru-mins.svg',
+    //                 'link'        => url('/'),
+    //                 'footer_text' => 'Terms of Service',
+    //             ]
+    //         );
+    //     }
+
+    //     $this->command->info('Site footers seeded per shop.');
+    // }
 }
 
 

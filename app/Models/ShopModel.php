@@ -5,6 +5,7 @@ namespace App\Models;
 use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\TenantService;
 
 abstract class ShopModel extends Model
 {
@@ -13,13 +14,29 @@ abstract class ShopModel extends Model
         // ✅ Skip scoping when running in console (migrate, seed, tinker, etc.)
         if (!app()->runningInConsole()) {
             static::addGlobalScope('tenant', function (Builder $query) {
-                if ($tenant = Filament::getTenant()) {
+                // Try Filament tenant first (for admin panels)
+                $tenant = Filament::getTenant();
+                
+                // If no Filament tenant, try TenantService (for public storefront)
+                if (!$tenant && app()->bound(TenantService::class)) {
+                    $tenant = app(TenantService::class)->getTenant();
+                }
+                
+                if ($tenant) {
                     $query->where('shop_id', $tenant->id);
                 }
             });
 
             static::creating(function ($model) {
-                if ($tenant = Filament::getTenant()) {
+                // Try Filament tenant first (for admin panels)
+                $tenant = Filament::getTenant();
+                
+                // If no Filament tenant, try TenantService (for public storefront)
+                if (!$tenant && app()->bound(TenantService::class)) {
+                    $tenant = app(TenantService::class)->getTenant();
+                }
+                
+                if ($tenant) {
                     $model->shop_id = $tenant->id;
                 }
             });

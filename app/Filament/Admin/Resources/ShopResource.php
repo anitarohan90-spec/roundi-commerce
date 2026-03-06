@@ -101,8 +101,8 @@ class ShopResource extends BaseResource
                 Action::make('view_public')
                 ->label('View Public Page')
                 ->icon('heroicon-o-link')
-                // V V V CHANGE THIS LINE V V V
-                ->url(fn(Shop $record): string => route('shop.show', ['shop' => $record->slug]))
+                // Fixed: Use correct route name from our refactored routes
+                ->url(fn(Shop $record): string => route('tenant.shop.show', ['tenant' => $record->slug]))
                 ->openUrlInNewTab(),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),

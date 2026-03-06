@@ -78,6 +78,18 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
     }
 
     /**
+     * Determines if the user can access Filament panels.
+     */
+    public function canAccessFilamentPanel(Panel $panel): bool
+    {
+        return match ($panel->getId()) {
+            'admin' => $this->isGlobalAdmin(),
+            'shop' => $this->isShopOwner() || $this->isGlobalAdmin(),
+            default => false,
+        };
+    }
+
+    /**
      * Returns the collection of tenants (shops) the user has access to.
      */
     public function getTenants(Panel $panel): Collection
@@ -89,7 +101,7 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
         // ✅ REFACTORED: A `match` expression is much cleaner than multiple `if` statements.
         return match (true) {
             $this->isGlobalAdmin() => Shop::all(),
-            $this->isShopOwner() && $this->ownedShop => collect([$this->ownedShop]),
+            $this->isShopOwner() && $this->ownedShop()->exists() => collect([$this->ownedShop]),
             default => collect(),
         };
     }

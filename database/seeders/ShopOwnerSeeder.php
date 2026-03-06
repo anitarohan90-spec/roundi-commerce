@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\Shop;
 
 class ShopOwnerSeeder extends Seeder
 {
@@ -13,28 +14,36 @@ class ShopOwnerSeeder extends Seeder
         $shopOwners = [
             [
                 'name'  => 'Alice Mwangi',
-                'email' => 'alice.shop@gmail.com',
-                'phone' => '+254 700-111-111',
+                'email' => 'alice@raondi-commerce.test',
+                'phone' => '+254 700-111-001',
+                'password' => Hash::make('password123'),
+                'role' => 'shop_owner',
             ],
             [
                 'name'  => 'James Kariuki',
-                'email' => 'james.shop@gmail.com',
-                'phone' => '+254 700-222-222',
+                'email' => 'james@raondi-commerce.test',
+                'phone' => '+254 700-222-002',
+                'password' => Hash::make('password123'),
+                'role' => 'shop_owner',
             ],
             [
                 'name'  => 'Mary Atieno',
-                'email' => 'mary.shop@gmail.com',
-                'phone' => '+254 700-333-333',
+                'email' => 'mary@raondi-commerce.test',
+                'phone' => '+254 700-333-003',
+                'password' => Hash::make('password123'),
+                'role' => 'shop_owner',
             ],
             [
-                'name'  => 'Peter Otieno',
-                'email' => 'peter.shop@gmail.com',
-                'phone' => '+254 700-444-444',
+                'name'  => 'Otieno Fresh Produce',
+                'email' => 'otieno@raondi-commerce.test',
+                'phone' => '+254 700-444-004',
+                'password' => Hash::make('password123'),
+                'role' => 'shop_owner',
             ],
         ];
 
         foreach ($shopOwners as $owner) {
-            User::updateOrCreate(
+            $user = User::updateOrCreate(
                 ['email' => $owner['email']], // lookup by email
                 [
                     'name'              => $owner['name'],
@@ -45,6 +54,17 @@ class ShopOwnerSeeder extends Seeder
                     'is_online'         => true,
                 ]
             );
+            
+            // Create a shop for each owner (only if they don't have one)
+            if (!$user->ownedShop) {
+                Shop::create([
+                    'name' => $user->name . "'s Shop",
+                    'slug' => strtolower(str_replace(' ', '-', $user->name)),
+                    'owner_id' => $user->id,
+                    'is_active' => true,
+                    'phone' => $user->phone,
+                ]);
+            }
         }
     }
 }
