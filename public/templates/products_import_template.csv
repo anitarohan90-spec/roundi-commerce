@@ -1,0 +1,7 @@
+name,description,unit_price,category_name,image,is_featured,stock,is_visible
+iPhone 15 Pro,"Latest iPhone with titanium design",999.99,Electronics,products/iphone.jpg,true,50,true
+Samsung Galaxy S24,"Flagship Android phone",899.99,Electronics,products/samsung.jpg,false,75,true
+MacBook Pro 16","Professional laptop",2499.99,Electronics,products/macbook.jpg,true,25,true
+Wireless Headphones,"Noise-cancelling headphones",199.99,Electronics,products/headphones.jpg,false,100,true
+Cotton T-Shirt,"Comfortable everyday wear",29.99,Clothing,products/tshirt.jpg,false,200,true
+Denim Jeans,"Classic blue jeans",79.99,Clothing,products/jeans.jpg,true,150,true

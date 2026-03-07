@@ -5,8 +5,11 @@ namespace App\Filament\Shop\Resources;
 use App\Filament\BaseResource;
 use App\Filament\Shop\Resources\ProductResource\Pages;
 use Filament\Tables\Actions\ExportBulkAction;
+use Filament\Actions\ImportAction;
+use Filament\Actions\ExportAction;
 use App\Filament\Widgets\OrdersPaymentChart;
-use App\Filament\Admin\Exports\ProductsExporter;
+use App\Filament\Shop\Exports\ProductsExporter;
+use App\Filament\Shop\Imports\ProductsImporter;
 use App\Events\FeaturedProductsUpdated;
 use App\Models\Product;
 use Filament\Forms;
@@ -196,6 +199,20 @@ class ProductResource extends BaseResource
             'index' => Pages\ListProducts::route('/'),
             'create' => Pages\CreateProduct::route('/create'),
             'edit' => Pages\EditProduct::route('/{record}/edit'),
+        ];
+    }
+
+    public static function getHeaderActions(): array
+    {
+        return [
+            ImportAction::make()
+                ->importer(ProductsImporter::class)
+                ->label('Import Products')
+                ->icon('heroicon-o-arrow-down-tray'),
+            ExportAction::make()
+                ->exporter(ProductsExporter::class)
+                ->label('Export Products')
+                ->icon('heroicon-o-arrow-up-tray'),
         ];
     }
 }

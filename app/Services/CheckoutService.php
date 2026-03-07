@@ -128,23 +128,34 @@ class CheckoutService
     }
 
     /**
-     * Notify admin about new order via WhatsApp.
+     * Notify shop owner about new order via WhatsApp.
      */
     protected function notifyAdmin(Order $order): void
     {
-        $adminNumber = config('services.whatsapp.admin_number');
-
-        if (!$adminNumber) {
-            Log::warning("WhatsApp admin notification skipped: no admin number set.");
-            return;
-        }
-
         try {
-            $msg = "🛒 New Order {$order->number} placed by {$order->name} ({$order->phone}).\n"
-                . "Total: KES {$order->total}";
-            $this->whatsapp->sendTemplate($adminNumber, $msg, 'new_order_notification');
+            $shopOwner = $order->shop?->owner;
+            
+            if (!$shopOwner || empty($shopOwner->phone)) {
+                Log::warning("WhatsApp shop owner notification skipped: no shop owner or owner phone found for shop ID: {$order->shop_id}");
+                return;
+            }
+
+            $ownerName = $shopOwner->name ?? 'Shop Owner';
+            $shopName = $order->shop?->name ?? 'Your Shop';
+            
+            $msg = "🛒 *New Order Alert - {$shopName}*\n\n"
+                . "Order #{$order->number}\n"
+                . "Customer: {$order->name} ({$order->phone})\n"
+                . "Total: KES {$order->total}\n"
+                . "Payment: " . strtoupper($order->payment_method) . "\n\n"
+                . "Please check your admin panel for details.";
+                
+            $this->whatsapp->sendTemplate($shopOwner->phone, $msg, 'new_order_notification');
+            
+            Log::info("WhatsApp notification sent to shop owner: {$ownerName} ({$shopOwner->phone}) for order #{$order->number}");
+            
         } catch (Throwable $e) {
-            Log::error('WhatsApp admin notification failed: ' . $e->getMessage());
+            Log::error('WhatsApp shop owner notification failed for order #' . $order->number . ': ' . $e->getMessage());
         }
     }
 

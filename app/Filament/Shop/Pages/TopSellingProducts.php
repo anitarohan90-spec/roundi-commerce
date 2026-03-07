@@ -10,6 +10,7 @@ use Filament\Tables\Table;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Actions\ExportAction;
 use Filament\Tables\Actions\ExportBulkAction;
+use Illuminate\Support\Facades\DB;
 
 class TopSellingProducts extends Page implements Tables\Contracts\HasTable
 {
@@ -25,8 +26,13 @@ class TopSellingProducts extends Page implements Tables\Contracts\HasTable
         return $table
             ->query(
                 Product::query()
+                    ->withoutGlobalScope('tenant')
                     ->with('category')
-                    ->withCount('orders')
+                    ->selectRaw('products.*, (SELECT COUNT(*) FROM orders 
+                                INNER JOIN order_items ON orders.id = order_items.order_id 
+                                WHERE order_items.product_id = products.id 
+                                AND orders.shop_id = ?) as orders_count', [filament()->getTenant()->id])
+                    ->where('products.shop_id', filament()->getTenant()->id)
                     ->orderByDesc('orders_count')
             )
             ->columns([
