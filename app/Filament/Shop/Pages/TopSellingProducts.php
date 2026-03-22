@@ -25,7 +25,7 @@ class TopSellingProducts extends Page implements Tables\Contracts\HasTable
     {
         return $table
             ->query(
-                Product::query()
+                fn () => Product::query()
                     ->withoutGlobalScope('tenant')
                     ->with('category')
                     ->selectRaw('products.*, (SELECT COUNT(*) FROM orders 

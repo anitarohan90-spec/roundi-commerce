@@ -3,11 +3,19 @@
 namespace App\Observers;
 
 use App\Models\Customer;
+use App\Services\NotificationService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class CustomerObserver
 {
+    protected NotificationService $notificationService;
+
+    public function __construct(NotificationService $notificationService)
+    {
+        $this->notificationService = $notificationService;
+    }
+
     public function saving(Customer $customer)
     {
         // If customer has no coords but has address
@@ -28,9 +36,15 @@ class CustomerObserver
                     $customer->longitude = $data['lon'];
                 }
             } catch (\Exception $e) {
-                // Log error but don’t break saving
+                // Log error but don't break saving
                 Log::warning("Geocoding failed: " . $e->getMessage());
             }
         }
+    }
+
+    public function created(Customer $customer): void
+    {
+        // Notify shop owner about new customer registration
+        $this->notificationService->notifyNewCustomer($customer);
     }
 }

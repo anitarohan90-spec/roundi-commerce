@@ -40,6 +40,9 @@ class ShopPanelProvider extends PanelProvider
             ])
             ->resources([
                 ShopResource::class,
+                \App\Filament\Shop\Resources\CollectionPointResource::class,
+                \App\Filament\Shop\Resources\DriverResource::class,
+                \App\Filament\Shop\Resources\AssignmentResource::class,
             ])
             ->discoverResources(in: app_path('Filament/Shop/Resources'), for: 'App\\Filament\\Shop\\Resources')
             ->discoverPages(in: app_path('Filament/Shop/Pages'), for: 'App\\Filament\\Shop\\Pages')

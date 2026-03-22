@@ -15,12 +15,12 @@ class CreateOrder extends CreateRecord
         $order = $this->record;
 
         if ($order->wasChanged('status') && $order->customer_phone) {
-            $newStatus = ucfirst($order->status);
-
-            $message = "📦 Hi {$order->customer_name}, your order {$order->number} is now *{$newStatus}*.";
-
-            app(\App\Services\WhatsAppService::class)
-                ->sendTemplate($order->customer_phone, $message, $additionalArgument = 'value');
+            try {
+                app(\App\Services\WhatsAppService::class)
+                    ->sendOrderStatusUpdate($order->customer_phone, $order->status, $order->number);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error("Failed to send WhatsApp status update from CreateOrder: " . $e->getMessage());
+            }
         }
     }
 }

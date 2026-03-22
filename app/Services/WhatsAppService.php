@@ -9,17 +9,17 @@ use Illuminate\Support\Facades\Log;
 
 class WhatsAppService
 {
-    protected string $token;
-    protected string $phoneId;
-    protected string $fromNumber;
-    protected string $baseUrl;
+    protected ?string $token;
+    protected ?string $phoneId;
+    protected ?string $fromNumber;
+    protected ?string $baseUrl;
 
     public function __construct()
     {
         $this->token = config('services.whatsapp.token');
         $this->phoneId = config('services.whatsapp.phone_id');
         $this->fromNumber = config('services.whatsapp.from');
-        $this->baseUrl = "https://graph.facebook.com/v18.0/{$this->phoneId}/messages";
+        $this->baseUrl = $this->phoneId ? "https://graph.facebook.com/v18.0/{$this->phoneId}/messages" : null;
     }
 
     /**

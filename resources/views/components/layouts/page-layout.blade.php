@@ -50,26 +50,23 @@
             class="w-full shadow-md rounded-lg"
             style="background-color: {{ $background->bg_color }};"
         > --}}
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 sm:px-6 lg:px-8  gap-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 sm:px-6 lg:px-8  gap-4">
 
-                {{-- Logo --}}
-                <div class="flex items-center">
-                    <a href="https://www.ribaru-mins.com" class="flex items-center space-x-2">
-                        <img
-                            src="{{ asset('storage/logos/ribaru-mins.svg') }}"
-                            alt="Site Logo"
-                            class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto rounded-full object-contain"
-                        >
-                    </a>
-                </div>
-
-                {{-- Footer Text --}}
-                <div class="text-center sm:text-right w-full sm:w-auto">
-                    <p class="text-xs sm:text-sm md:text-base text-white font-medium">
-                        © {{ date('Y') }} {{ config('app.name') }}. Terms and Conditions
-                    </p>
-                </div>
+            {{-- Logo --}}
+            <div class="flex items-center">
+                <a href="https://www.ribaru-mins.com" class="flex items-center space-x-2">
+                    <img src="{{ asset('storage/logos/ribaru-mins.svg') }}" alt="Site Logo"
+                        class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto rounded-full object-contain">
+                </a>
             </div>
+
+            {{-- Footer Text --}}
+            <div class="text-center sm:text-right w-full sm:w-auto">
+                <p class="text-xs sm:text-sm md:text-base text-white font-medium">
+                    © {{ date('Y') }} {{ config('app.name') }}. Terms and Conditions
+                </p>
+            </div>
+        </div>
 
     </footer>
 
@@ -123,6 +120,17 @@
             }
         });
     </script>
+
+
+    <script>
+        window.RoundiTrackerConfig = {
+            trackerUrl: 'http://roundi_tracker.test',
+            trackInternal: true,
+            trackOutbound: true,
+            debug: false
+        };
+    </script>
+    <script src="http://roundi_tracker.test/tracker.js" async></script>
 </body>
 
 </html>

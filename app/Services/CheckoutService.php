@@ -130,7 +130,7 @@ class CheckoutService
     /**
      * Notify shop owner about new order via WhatsApp.
      */
-    protected function notifyAdmin(Order $order): void
+    public function notifyAdmin(Order $order): void
     {
         try {
             $shopOwner = $order->shop?->owner;
@@ -162,7 +162,7 @@ class CheckoutService
     /**
      * Notify customer via WhatsApp.
      */
-    protected function notifyCustomer(Order $order): void
+    public function notifyCustomer(Order $order): void
     {
         if (empty($order->phone)) {
             return;

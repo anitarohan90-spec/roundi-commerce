@@ -47,7 +47,17 @@ class DatabaseSeeder extends Seeder
 
             /*
             |--------------------------------------------------------------------------
-            | 4. TRANSACTIONS: Carts & Orders
+            | 4. OPERATIONS: Collection Points, Drivers, Assignments
+            |--------------------------------------------------------------------------
+            | These require Shops to exist first.
+            */
+            CollectionPointSeeder::class,
+            DriverSeeder::class,
+            AssignmentSeeder::class,
+
+            /*
+            |--------------------------------------------------------------------------
+            | 5. TRANSACTIONS: Carts & Orders
             |--------------------------------------------------------------------------
             | Orders require a Customer (User), a Shop, and Products to exist first.
             */
