@@ -43,11 +43,14 @@ class HomePage extends Component
      * $shop will be null on the global homepage, or a Shop instance for /shop/{slug}
      */
     public function mount($shop = null)
-{
-    $this->shop = $shop ?? Filament::getTenant();
-        // In case Livewire serializes and passes an ID, ensure we have model
+    {
+        $this->shop = $shop ?? Filament::getTenant();
+
+        // In case Livewire serializes and passes an ID or slug, ensure we have a Shop model.
         if ($shop && ! $shop instanceof Shop) {
-            $shop = Shop::find($shop) ?: null;
+            $shop = Shop::where('id', $shop)
+                ->orWhere('slug', $shop)
+                ->first();
         }
 
         $this->shop = $shop;
@@ -115,7 +118,7 @@ class HomePage extends Component
     {
         $this->marqueeMessages = MarqueeMessage::query()
             ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id))
-            ->latest()
+            // ->latest()
             ->take(5)
             ->get();
     }
@@ -155,7 +158,7 @@ class HomePage extends Component
         if ($this->selectedCategory) {
             $products = $query
                 ->whereHas('category', fn($q) => $q->where('slug', $this->selectedCategory))
-                ->latest('updated_at')
+                ->latest('created_at')
                 ->paginate(12);
 
             $activeCategoryName = $this->categories

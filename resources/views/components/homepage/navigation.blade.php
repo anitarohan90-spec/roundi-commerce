@@ -8,7 +8,7 @@
             {{-- Logo / Brand --}}
             <div class="flex-shrink-0">
                 @if ($header?->logo)
-                    <img src="{{ asset('storage/logos/' . $header->logo) }}"
+                    <img src="{{ $logo->image_url }}"
                          alt="{{ $header->shop_name }} Logo"
                          class="w-10 h-10 rounded-full object-cover border border-gray-200 shadow-sm" />
                 @else

@@ -23,7 +23,7 @@ abstract class ShopModel extends Model
                 }
                 
                 if ($tenant) {
-                    $query->where('shop_id', $tenant->id);
+                    $query->where($query->qualifyColumn('shop_id'), $tenant->id);
                 }
             });
 

@@ -1,7 +1,7 @@
-{{-- @if ($products->isNotEmpty())
+ @if ($products->isNotEmpty())
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10">
 
-        {{-- ✅ Show the title/subtitle only once
+        {{-- ✅ Show the title/subtitle only once--}}
         <div class="mb-6 text-left">
             <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                 {{ $products->first()->featured_title }}
@@ -11,7 +11,7 @@
             </p>
         </div>
 
-        {{-- ✅ Products Grid 
+        {{-- ✅ Products Grid --}}
         <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($products as $product)
                 <li class="list-none col-span-1">
@@ -36,4 +36,4 @@
         </ul>
 
     </section>
-@endif --}}
+@endif 

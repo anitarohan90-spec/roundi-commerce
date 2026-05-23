@@ -20,11 +20,19 @@ class NavigationLogosRelationManager extends BaseRelationManager
     public function form(Form $form): Form
     {
         return $form->schema([
-            FileUpload::make('logo')
-                ->directory('logos')
+            Forms\Components\SpatieMediaLibraryFileUpload::make('logos')
+                ->collection('logos')
                 ->image()
-                ->required(),
-            TextInput::make('link'),
+                ->live(false)
+                ->preserveFilenames()
+                ->maxSize(2048)
+                ->imagePreviewHeight('200')
+                ->panelAspectRatio('1:1')
+                ->panelLayout('integrated')
+                ->hint('Max 2MB'),
+            TextInput::make('link')
+                ->url()
+                ->default(url('/')),
         ]);
     }
 

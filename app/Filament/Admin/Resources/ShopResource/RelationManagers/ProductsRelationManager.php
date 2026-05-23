@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\ShopResource\RelationManagers;
 
+use App\Events\FeaturedProductsUpdated;
 use App\Filament\BaseRelationManager;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -10,7 +11,7 @@ use Filament\Tables\Table;
 use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Actions\DeleteAction;
-
+use Illuminate\Support\Str;
 
 class ProductsRelationManager extends BaseRelationManager
 {
@@ -19,20 +20,32 @@ class ProductsRelationManager extends BaseRelationManager
     public function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\TextInput::make('name')->required(),
+            // Forms\Components\TextInput::make('name')->required(),
+            Forms\Components\TextInput::make('name')
+                ->required()
+                ->maxLength(255)
+                // ->live(onBlur: true)
+                ->afterStateUpdated(function ($state, $record) {
+
+                    if ($record) {
+                        dispatch(function () {
+                            event(new FeaturedProductsUpdated());
+                        })->delay(now()->addSeconds(2));
+                    }
+                }),
             Forms\Components\TextInput::make('unit_price')->numeric()->required(),
             Forms\Components\Textarea::make('description')->columnSpanFull(),
-            Forms\Components\FileUpload::make('image')
-                        ->label('Product Image')
-                        ->image()
-                        ->disk('public') //
-                        ->directory('products')
-                        ->maxSize(2048)
-                        ->imagePreviewHeight('200')
-                        ->loadingIndicatorPosition('left')
-                        ->panelAspectRatio('1:1')
-                        ->panelLayout('integrated')
-                        ->required(fn($record) => $record === null),
+            Forms\Components\SpatieMediaLibraryFileUpload::make('image')
+                ->collection('images')
+                ->image()
+                ->live(false)
+                ->preserveFilenames()
+                ->maxSize(2048)
+                ->imagePreviewHeight('200')
+                ->panelAspectRatio('1:1')
+                ->panelLayout('integrated')
+                ->hint('Max 2MB'),
+                // ->required(fn($record) => $record === null),
         ]);
     }
 
@@ -49,15 +62,13 @@ class ProductsRelationManager extends BaseRelationManager
             Tables\Columns\TextColumn::make('unit_price')->money('KES')->sortable(),
             Tables\Columns\TextColumn::make('created_at')->dateTime('M d, Y H:i'),
         ])
-        // 👇 Add these actions
-        ->headerActions([
-            CreateAction::make(), // Adds the "New Product" button
-        ])
-        ->actions([
-            EditAction::make(),   // Adds the "Edit" button to each row
-            DeleteAction::make(), // Adds the "Delete" button to each row
-        ]);;
+            // 👇 Add these actions
+            ->headerActions([
+                CreateAction::make(), // Adds the "New Product" button
+            ])
+            ->actions([
+                EditAction::make(),   // Adds the "Edit" button to each row
+                DeleteAction::make(), // Adds the "Delete" button to each row
+            ]);;
     }
 }
-
-

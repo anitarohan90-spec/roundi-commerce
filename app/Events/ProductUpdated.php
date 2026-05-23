@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Events;
 
 use App\Models\Product;
@@ -12,11 +13,16 @@ class ProductUpdated implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public Product $product;
+    public array $product;
+
 
     public function __construct(Product $product)
     {
-        $this->product = $product;
+        $this->product = [
+            'id' => $product->id,
+            'name' => $product->name,
+            'image_url' => $product->image_url,
+        ];
     }
 
     public function broadcastOn(): array

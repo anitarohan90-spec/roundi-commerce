@@ -52,9 +52,12 @@ class ShopResource extends BaseResource
                 ->rows(5)
                 ->columnSpanFull(),
             Forms\Components\FileUpload::make('logo')
+                ->disk('public')
                 ->image()
-                ->directory('logos') // saves in storage/app/public/logos
-                ->maxSize(512)      // 2MB max
+                ->directory('logos')
+                ->maxSize(512)
+                ->hint('Max 512KB')
+                ->dehydrateStateUsing(fn($state) => $state)
                 ->columnSpanFull(),
         ]);
     }

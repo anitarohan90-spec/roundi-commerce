@@ -29,6 +29,7 @@ class AdminUserSeeder extends Seeder
                 'phone' => '+254 725-555-030',
                 'role'  => User::ROLE_ADMIN, // normal admin
             ],
+            
         ];
 
         foreach ($admins as $admin) {

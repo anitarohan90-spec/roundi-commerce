@@ -7,13 +7,16 @@ use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Shop extends Model
+class Shop extends Model implements HasMedia
 {
-    use HasFactory, HasSlug;
+    use HasFactory, HasSlug, InteractsWithMedia;
     protected $fillable = [
         'name',
         'slug',
@@ -203,16 +206,8 @@ class Shop extends Model
             }
         });
 
-        static::created(function ($shop) {
-            $defaultCategories = ['Home & Fashion', 'Books', 'Sports', 'Electronics'];
-
-            foreach ($defaultCategories as $name) {
-                Category::updateOrCreate(
-                    ['shop_id' => $shop->id, 'slug' => Str::slug($name)],
-                    ['name' => $name]
-                );
-            }
-        });
+        // ✅ Removed static::created() hook - ShopObserver handles category/product creation
+        // This prevents duplicate category creation and conflicts with the observer
     }
 
     public function getRouteKeyName(): string
@@ -230,5 +225,31 @@ class Shop extends Model
     {
         // Fixed: Use correct route name from our refactored routes
         return route('tenant.shop.show', ['tenant' => $this->slug]);
+    }
+
+    /**
+     * Accessor for the logo URL.
+     */
+    public function getLogoUrlAttribute(): ?string
+    {
+        $media = $this->getFirstMedia('logos');
+        
+        if ($media) {
+            return $media->getUrl();
+        }
+
+        // Fallback to legacy 'logo' column if it exists
+        return $this->logo ? Storage::url('logos/' . $this->logo) : null;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Media Library
+    |--------------------------------------------------------------------------
+    */
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('logos')
+            ->singleFile();
     }
 }

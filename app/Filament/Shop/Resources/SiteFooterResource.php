@@ -25,17 +25,17 @@ class SiteFooterResource extends BaseResource
         return $form
             ->schema([
                 ...static::shopField(),
-                Forms\Components\FileUpload::make('logo')
-                    ->label('Footer Logo')
-                    ->image()
-                    ->disk('public') //
-                    ->directory('footers')
-                    ->maxSize(2048)
-                    ->imagePreviewHeight('200')
-                    ->loadingIndicatorPosition('left')
-                    ->panelAspectRatio('1:1')
-                    ->panelLayout('integrated')
-                    ->required(fn($record) => $record === null),
+                Forms\Components\SpatieMediaLibraryFileUpload::make('logo')
+                ->collection('logos')
+                ->image()
+                ->live(false)
+                ->preserveFilenames()
+                ->maxSize(2048)
+                ->imagePreviewHeight('200')
+                ->panelAspectRatio('1:1')
+                ->panelLayout('integrated')
+                ->hint('Max 2MB'),
+                    // ->dehydrateStateUsing(fn($state) => $state),
 
                 Forms\Components\TextInput::make('link')
                     ->label('Logo Link')
