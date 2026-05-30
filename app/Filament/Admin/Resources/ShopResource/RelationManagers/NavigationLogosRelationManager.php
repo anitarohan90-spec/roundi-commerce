@@ -24,6 +24,7 @@ class NavigationLogosRelationManager extends BaseRelationManager
                 ->collection('logos')
                 ->image()
                 ->live(false)
+                ->disableLabel()
                 ->preserveFilenames()
                 ->maxSize(2048)
                 ->imagePreviewHeight('200')

@@ -20,32 +20,26 @@ class ProductsRelationManager extends BaseRelationManager
     public function form(Form $form): Form
     {
         return $form->schema([
-            // Forms\Components\TextInput::make('name')->required(),
             Forms\Components\TextInput::make('name')
                 ->required()
                 ->maxLength(255)
-                // ->live(onBlur: true)
+                ->debounce(500) // Debounce to prevent rapid re-renders
                 ->afterStateUpdated(function ($state, $record) {
-
-                    if ($record) {
-                        dispatch(function () {
-                            event(new FeaturedProductsUpdated());
-                        })->delay(now()->addSeconds(2));
-                    }
+                    // No event dispatch - prevents continuous refresh
                 }),
             Forms\Components\TextInput::make('unit_price')->numeric()->required(),
             Forms\Components\Textarea::make('description')->columnSpanFull(),
             Forms\Components\SpatieMediaLibraryFileUpload::make('image')
                 ->collection('images')
                 ->image()
-                ->live(false)
+                ->live(false) // Disable live preview during upload
                 ->preserveFilenames()
                 ->maxSize(2048)
                 ->imagePreviewHeight('200')
                 ->panelAspectRatio('1:1')
                 ->panelLayout('integrated')
-                ->hint('Max 2MB'),
-                // ->required(fn($record) => $record === null),
+                ->hint('Max 2MB')
+                ->disableLabel(), // Prevent label re-renders
         ]);
     }
 

@@ -12,15 +12,7 @@ class CreateNavigationLogo extends CreateRecord
 
     protected function afterSave(): void
     {
-        $data = $this->data;
-        $record = $this->record;
-        if (isset($data['logo']) && $data['logo']) {
-            if (!$record->hasMedia('logos') || $record->getFirstMedia('logos')->file_name !== basename($data['logo'])) {
-                $record->clearMediaCollection('logos');
-                $record->addMedia(storage_path('app/public/logos/' . basename($data['logo'])))
-                    ->preservingOriginal()
-                    ->toMediaCollection('logos');
-            }
-        }
+        // Media is handled automatically by Spatie Media Library
+        // No manual manipulation needed
     }
 }

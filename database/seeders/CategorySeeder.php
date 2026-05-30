@@ -21,15 +21,15 @@ public function run(): void
 
     Shop::all()->each(function ($shop) use ($defaultCategories) {
         foreach ($defaultCategories as $name) {
-            // We search ONLY by shop and name. 
-            // We do NOT search by slug because the package generates that for us.
+            $slug = Str::slug($name);
+            
             Category::updateOrCreate(
                 [
                     'shop_id' => $shop->id,
-                    'name'    => $name,
+                    'slug'    => $slug, // Match database unique constraint
                 ],
                 [
-                    // If you have a parent category logic, you'd put category_id here
+                    'name' => $name,
                     'category_id' => null, 
                 ]
             );

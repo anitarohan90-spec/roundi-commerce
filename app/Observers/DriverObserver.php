@@ -21,8 +21,7 @@ class DriverObserver
         // Notify shop owner about new driver registration
         $this->notificationService->notifyNewDriver($driver);
         
-        // Keep existing event for backward compatibility
-        event(new DriverDataSynced($driver));
+        // Removed event dispatch to prevent continuous refresh
     }
 
     public function updated(Driver $driver): void
@@ -33,7 +32,6 @@ class DriverObserver
             Log::info("Driver {$driver->name} is now {$status}");
         }
         
-        // Keep existing event for backward compatibility
-        event(new DriverDataSynced($driver));
+        // Removed event dispatch to prevent continuous refresh
     }
 }

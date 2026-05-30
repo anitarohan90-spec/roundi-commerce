@@ -25,10 +25,7 @@ class OrderObserver
 
     public function saved(Order $order): void
     {
-        if ($order->driver_id && $order->driver?->driver) {
-            // $order->driver is User, ->driver is Driver
-            event(new DriverDataSynced($order->driver->driver));
-        }
+        // Removed event dispatch to prevent continuous refresh
 
         // Send status update notifications if status changed
         if ($order->wasChanged('status') && $order->customer_phone) {

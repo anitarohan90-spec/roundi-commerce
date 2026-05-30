@@ -29,6 +29,7 @@ class SiteFooterResource extends BaseResource
                 ->collection('logos')
                 ->image()
                 ->live(false)
+                ->disableLabel()
                 ->preserveFilenames()
                 ->maxSize(2048)
                 ->imagePreviewHeight('200')

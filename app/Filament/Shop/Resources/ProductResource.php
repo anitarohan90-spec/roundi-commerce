@@ -105,6 +105,7 @@ class ProductResource extends BaseResource
                         ->collection('images')
                         ->image()
                         ->live(false)
+                        ->disableLabel()
                         ->preserveFilenames()
                         ->maxSize(2048)
                         ->imagePreviewHeight('200')
@@ -155,7 +156,7 @@ class ProductResource extends BaseResource
             Tables\Columns\ToggleColumn::make('is_featured')
                 ->label('Featured Product')
                 ->afterStateUpdated(function () {
-                    FeaturedProductsUpdated::dispatch();
+                    // Removed event dispatch to prevent continuous refresh
                 }),
 
             Tables\Columns\TextColumn::make('created_at')

@@ -23,7 +23,7 @@ class NavigationLogoHeader extends Component
     public function mount(Shop $shop)
     {
         $this->shop = $shop;
-        $record = NavigationLogoHeaderModel::first();
+        $record = NavigationLogoHeaderModel::where('shop_id', $shop->id)->first();
 
         if ($record) {
             $this->logo = $record->logo_url; // ✅ accessor

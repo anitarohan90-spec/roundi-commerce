@@ -18982,3 +18982,20 @@ DETAIL:  Key (shop_id, slug)=(1, home-fashion) already exists. at C:/projects/ra
 [2026-05-23 06:01:57] local.INFO: HybridCart::render - cart items count {"count":0} 
 [2026-05-23 06:04:12] local.INFO: HybridCart::render - cart items count {"count":0} 
 [2026-05-23 06:04:18] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:01:10] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:02:01] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:02:04] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:02:14] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:13:19] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:13:27] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-05-23 21:13:27] local.INFO: HybridCart::render - item 0 {"id":23,"product_id":3,"product_name":"Nokia 15 Pro","qty":"1.00","unit_price":"1599.00","subtotal":"1599.00"} 
+[2026-05-23 21:52:14] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-23 21:59:56] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-24 05:47:19] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-30 20:58:15] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-30 20:58:20] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-30 20:58:34] local.INFO: HybridCart::render - cart items count {"count":0} 
+[2026-05-30 20:58:43] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-05-30 20:58:43] local.INFO: HybridCart::render - item 0 {"id":24,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"1.00","unit_price":"1999.00","subtotal":"1999.00"} 
+[2026-05-30 20:59:03] local.INFO: HybridCart::render - cart items count {"count":1} 
+[2026-05-30 20:59:03] local.INFO: HybridCart::render - item 0 {"id":24,"product_id":2,"product_name":"Samsung Galaxy S24","qty":"1.00","unit_price":"1999.00","subtotal":"1999.00"} 

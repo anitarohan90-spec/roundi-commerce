@@ -29,6 +29,8 @@ class NavigationLogoResource extends BaseResource
                     ->collection('logos')
                     ->label('Logo')
                     ->maxSize(60)
+                    ->live(false)
+                    ->disableLabel()
                     ->imagePreviewHeight('30')
                     ->hint('Max 60KB')
                     ->panelLayout('compact')

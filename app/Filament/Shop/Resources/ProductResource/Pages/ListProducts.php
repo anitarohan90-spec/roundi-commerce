@@ -42,6 +42,6 @@ class ListProducts extends ListRecords
 
     protected function afterSave(): void
     {
-        ProductUpdated::dispatch($this->record); // Pass full model
+        // Removed event dispatch to prevent continuous refresh
     }
 }

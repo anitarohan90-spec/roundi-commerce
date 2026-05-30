@@ -56,8 +56,9 @@ class ShopResource extends BaseResource
                 ->image()
                 ->directory('logos')
                 ->maxSize(512)
+                ->live(false)
+                ->disableLabel()
                 ->hint('Max 512KB')
-                ->dehydrateStateUsing(fn($state) => $state)
                 ->columnSpanFull(),
         ]);
     }
