@@ -22,7 +22,7 @@ class SearchProducts extends Component
     {
         // Fetch products from the database, filtering by name or description.
         // It also searches within the product's category name for a more thorough search.
-        $products = Product::with('category')
+        $products = Product::with(['category', 'media'])
             ->where(function($query) {
                 $query->where('name', 'like', '%' . $this->search . '%')
                       ->orWhere('description', 'like', '%' . $this->search . '%');

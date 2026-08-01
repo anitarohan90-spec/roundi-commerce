@@ -17,7 +17,7 @@ class FeaturedProducts extends Component
     }
 
     // 👇 This attribute tells Livewire to listen for the event
-    // #[On('echo:featured-products,FeaturedProductsUpdated')]
+    #[On('echo:featured-products,FeaturedProductsUpdated')]
     #[On('refresh-featured-products')]
     public function loadFeaturedProducts()
     {

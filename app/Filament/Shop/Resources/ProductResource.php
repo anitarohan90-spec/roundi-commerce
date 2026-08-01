@@ -156,7 +156,7 @@ class ProductResource extends BaseResource
             Tables\Columns\ToggleColumn::make('is_featured')
                 ->label('Featured Product')
                 ->afterStateUpdated(function () {
-                    // Removed event dispatch to prevent continuous refresh
+                    FeaturedProductsUpdated::dispatch();
                 }),
 
             Tables\Columns\TextColumn::make('created_at')

@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Support\Facades\Storage;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 use Spatie\MediaLibrary\HasMedia;
@@ -70,38 +69,16 @@ class Product extends ShopModel implements HasMedia
         return $this->unit_price;
     }
 
-    /**
-     * Cleaned up accessor prioritizing Media Library images safely.
-     */
     public function getImageUrlAttribute(): ?string
     {
-        // 1. Try Spatie Media Library image
-        $media = $this->relationLoaded('media') 
-            ? $this->media->firstWhere('collection_name', 'images') 
-            : $this->getFirstMedia('images');
-        
-        if ($media) {
-            return $media->getUrl();
+        if ($mediaUrl = $this->getFirstMediaUrl('images')) {
+            return $mediaUrl;
         }
 
-        // 2. Legacy/Seeded image attribute check
-        if ($this->image) {
-            $imagePath = ltrim($this->image, '/');
-            
-            // Check if file exists in public disk storage
-            if (Storage::disk('public')->exists($imagePath)) {
-                return Storage::disk('public')->url($imagePath);
-            }
-
-            if (!str_starts_with($imagePath, 'products/') && Storage::disk('public')->exists('products/' . $imagePath)) {
-                return Storage::disk('public')->url('products/' . $imagePath);
-            }
-
-            // Fallback directly to public asset relative path
-            return asset('storage/' . $imagePath);
+        if (!empty($this->image) && \Illuminate\Support\Facades\Storage::disk('public')->exists(ltrim($this->image, '/'))) {
+            return \Illuminate\Support\Facades\Storage::disk('public')->url(ltrim($this->image, '/'));
         }
 
-        // 3. Default fallback image
         return asset('images/default-product.png');
     }
 

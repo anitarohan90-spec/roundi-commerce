@@ -15,9 +15,7 @@ return [
     |
     */
 
-    // 'default' => env('BROADCAST_CONNECTION', 'null'),
-
-    'default' => env('BROADCAST_DRIVER', 'log'),
+    'default' => env('BROADCAST_CONNECTION', 'null'),
 
 
     /*
@@ -79,9 +77,6 @@ return [
         'null' => [
             'driver' => 'null',
         ],
-
-        'default' => env('BROADCAST_DRIVER', 'reverb'),
-
 
     ],
 

@@ -35,7 +35,8 @@ class ProductShow extends Component
         $tenantService->setTenant($this->shop);
 
         // 3. Scoped product lookup (ID or Slug)
-        $this->product = Product::where('shop_id', $this->shop->id)
+        $this->product = Product::with('media')
+            ->where('shop_id', $this->shop->id)
             ->where(function ($query) use ($slug) {
                 $query->where('slug', $slug)
                       ->orWhere('id', $slug);

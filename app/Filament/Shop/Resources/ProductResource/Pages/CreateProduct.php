@@ -3,9 +3,9 @@
 namespace App\Filament\Shop\Resources\ProductResource\Pages;
 
 use App\Events\ProductUpdated;
+use App\Events\FeaturedProductsUpdated;
 use App\Filament\Shop\Resources\ProductResource;
 use Filament\Resources\Pages\CreateRecord;
-use Illuminate\Support\Facades\Storage;
 
 class CreateProduct extends CreateRecord
 {
@@ -13,7 +13,7 @@ class CreateProduct extends CreateRecord
 
     protected function afterSave(): void
     {
-        // Media is handled automatically by Spatie Media Library
-        // Removed event dispatch to prevent continuous refresh
+        ProductUpdated::dispatch($this->getRecord());
+        FeaturedProductsUpdated::dispatch();
     }
 }

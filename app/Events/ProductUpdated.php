@@ -3,10 +3,12 @@
 namespace App\Events;
 
 use App\Models\Product;
+use Illuminate\Broadcasting\Channel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class ProductUpdated
+class ProductUpdated implements ShouldBroadcastNow
 {
     use Dispatchable, SerializesModels;
 
@@ -20,5 +22,10 @@ class ProductUpdated
             'name' => $product->name,
             'image_url' => $product->image_url,
         ];
+    }
+
+    public function broadcastOn(): array
+    {
+        return [new Channel('products')];
     }
 }
