@@ -1,6 +1,6 @@
 <div class="max-w-4xl mx-auto py-10">
     <div class="bg-white shadow-lg rounded-lg overflow-hidden">
-        <img src="{{ asset('storage/' . $product->image) }}" 
+        <img src="{{ $product->image_url }}" 
              alt="{{ $product->name }}" 
              class="w-full h-96 object-cover">
 

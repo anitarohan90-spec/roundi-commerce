@@ -20,7 +20,7 @@ class NavigationLogoHeader extends ShopModel implements HasMedia
         'shop_id',
     ];
 
-    protected function getLogoUrlAttribute(): ?string
+    public function getLogoUrlAttribute(): ?string
     {
         $media = $this->getFirstMedia('logos');
         

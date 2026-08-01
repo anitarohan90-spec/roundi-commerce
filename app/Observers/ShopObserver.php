@@ -6,6 +6,7 @@ use App\Models\Shop;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ShopObserver
@@ -27,7 +28,7 @@ class ShopObserver
         $categoryMap = [];
 
         foreach ($categories as $category) {
-            $cat = Category::updateOrCreate(
+            $cat = Category::withoutGlobalScope('tenant')->updateOrCreate(
                 [
                     'shop_id' => $shop->id,
                     'slug'    => Str::slug($category),
@@ -44,7 +45,7 @@ class ShopObserver
             }
 
             foreach ($products as $p) {
-                $product = Product::updateOrCreate(
+                $product = Product::withoutGlobalScope('tenant')->updateOrCreate(
                     [
                         'shop_id' => $shop->id,
                         'name'    => $p['name'],
@@ -59,7 +60,7 @@ class ShopObserver
 
                 // Attach file to Spatie Media Library if specified and not already initialized
                 if (!empty($p['image']) && !$product->hasMedia('images')) {
-                    $localPath = public_path($p['image']);
+                    $localPath = Storage::disk('public')->path(ltrim($p['image'], '/'));
                     if (file_exists($localPath)) {
                         $product->addMedia($localPath)->preservingOriginal()->toMediaCollection('images');
                     }

@@ -6,7 +6,7 @@
 >
 
     <div class="aspect-[4/3] bg-gray-100 overflow-hidden">
-        <img src="{{ $product->image ? Storage::url($product->image) : Storage::url('images/fallback.png') }}"
+        <img src="{{ $product->image_url }}"
             loading="lazy" alt="{{ $product->name }}"
             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
     </div>

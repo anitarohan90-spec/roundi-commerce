@@ -18,7 +18,7 @@
                     <article class="relative overflow-hidden h-full flex flex-col rounded">
                         <div class="relative group w-full overflow-hidden bg-secondary aspect-square rounded">
                             <a href="#">
-                                <img alt="{{ $product->name }}" src="{{ asset('storage/' . $product->image) }}"
+                                <img alt="{{ $product->name }}" src="{{ $product->image_url }}"
                                     class="absolute top-0 left-0 z-10 w-full h-full object-cover object-center transition-opacity duration-300 ease-in-out">
                             </a>
                         </div>

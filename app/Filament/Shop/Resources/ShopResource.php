@@ -14,6 +14,7 @@ class ShopResource extends Resource
 {
     protected static ?string $model = Shop::class;
     protected static ?string $slug = 'shop';
+    protected static bool $isScopedToTenant = false;
 
     public static function form(Form $form): Form
     {
@@ -57,10 +58,18 @@ class ShopResource extends Resource
         ];
     }
 
+    public static function getUrl(string $name = 'edit', array $parameters = [], bool $isAbsolute = true, ?string $panel = null, ?\Illuminate\Database\Eloquent\Model $tenant = null): string
+    {
+        if ($name === 'index') {
+            $name = 'edit';
+        }
+
+        return parent::getUrl($name, $parameters, $isAbsolute, $panel, $tenant);
+    }
+
     public static function getNavigationUrl(): string
     {
-        $tenant = Filament::getTenant();
-        return url("manage/{$tenant->slug}/dashboard");
+        return static::getUrl('edit');
     }
 
     public static function canViewAny(): bool

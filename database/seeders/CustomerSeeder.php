@@ -37,7 +37,7 @@ class CustomerSeeder extends Seeder
         }
 
         foreach ($shops as $shop) {
-            foreach ($customers as $customer) {
+            foreach (collect($customers)->take(5) as $customer) {
                 User::updateOrCreate(
                     [
                         'email'   => "{$shop->slug}-{$customer['email']}", // unique per shop

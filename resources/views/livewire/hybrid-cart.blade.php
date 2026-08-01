@@ -13,7 +13,7 @@
                 @forelse ($items as $item)
                     <div class="flex gap-3 items-center border-b py-3" wire:key="cart-item-{{ $item['product_id'] }}">
 
-                        <img src="{{ asset('storage/' . $item['product']['image']) }}"
+                        <img src="{{ $item['product']['image'] }}"
                             class="w-16 h-16 rounded object-cover shadow" alt="">
 
                         <div class="flex-1">

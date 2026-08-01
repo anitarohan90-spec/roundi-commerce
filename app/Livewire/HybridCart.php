@@ -82,7 +82,7 @@ class HybridCart extends Component
             'product' => [
                 'id' => $item->product->id ?? null,
                 'name' => $item->product->name ?? 'Unknown',
-                'image' => $item->product->image ?? '/placeholder.png',
+                'image' => $item->product->image_url ?? asset('images/default-product.png'),
             ],
             'qty' => (int) $item->qty,
             'unit_price' => (float) $item->unit_price,

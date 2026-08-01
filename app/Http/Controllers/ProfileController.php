@@ -22,10 +22,14 @@ class ProfileController extends Controller
         if ($request->hasFile('avatar')) {
             if ($user->avatar) {
                 Storage::disk('public')->delete($user->avatar);
+                $user->avatar = null;
             }
 
-            $path         = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = $path;
+            $user->clearMediaCollection('avatars');
+            $user->addMediaFromRequest('avatar')
+                ->usingFileName($request->file('avatar')->getClientOriginalName())
+                ->toMediaCollection('avatars');
+
             $user->save();
         }
 

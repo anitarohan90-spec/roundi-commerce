@@ -26,6 +26,7 @@ class Shop extends Model implements HasMedia
         'domain',
         'address',
         'phone',
+        'logo',
         'is_active',
         'expires_at',
     ];

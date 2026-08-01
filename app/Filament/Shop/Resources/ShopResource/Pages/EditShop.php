@@ -13,10 +13,8 @@ class EditShop extends EditRecord
     protected static string $resource = ShopResource::class;
 
 
-    public function mount(mixed $record): void
+    public function mount(int|string|null $record = null): void
     {
-        $record ??= null;
-
         $this->record = $this->resolveRecord($record);
         $this->fillForm();
     }
@@ -39,6 +37,11 @@ class EditShop extends EditRecord
     {
         // This executes ShopResource::getEloquentQuery() and gets the single shop record.
         return $this->getResource()::getEloquentQuery()->firstOrFail();
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return static::getResource()::getUrl('edit');
     }
 }
 

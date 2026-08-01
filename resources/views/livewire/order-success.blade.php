@@ -54,7 +54,7 @@
             @foreach ($order->items as $item)
                 <div class="flex items-center justify-between py-4">
                     <div class="flex items-center gap-4">
-                        <img src="{{ asset('storage/' . $item->product->image) }}"
+                        <img src="{{ $item->product->image_url }}"
                              alt="{{ $item->product->name }}"
                              class="w-16 h-16 rounded object-cover shadow">
                         <div>

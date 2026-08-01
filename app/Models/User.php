@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasDefaultTenant;
 use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -13,10 +14,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use App\Models\Shop;
 
-class User extends Authenticatable implements HasTenants, FilamentUser, MustVerifyEmail
+class User extends Authenticatable implements HasTenants, HasDefaultTenant, FilamentUser, MustVerifyEmail, HasMedia
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, InteractsWithMedia;
 
     // --- Properties ---
     const ROLE_SUPER_ADMIN = 'super_admin';
@@ -98,15 +103,26 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
             return collect();
         }
 
-        // ✅ REFACTORED: A `match` expression is much cleaner than multiple `if` statements.
         return match (true) {
             $this->isGlobalAdmin() => Shop::all(),
-            $this->isShopOwner() && $this->ownedShop()->exists() => collect([$this->ownedShop]),
+            $this->isShopOwner() && $this->shops()->exists() => $this->shops,
             default => collect(),
         };
     }
 
-  
+    public function getDefaultTenant(Panel $panel): ?Model
+    {
+        if ($panel->getId() !== 'shop') {
+            return null;
+        }
+
+        if ($this->isGlobalAdmin()) {
+            return Shop::first();
+        }
+
+        return $this->ownedShop;
+    }
+
 
 
     // --- Role Check Helpers ---
@@ -138,9 +154,43 @@ class User extends Authenticatable implements HasTenants, FilamentUser, MustVeri
 
     public function getAvatarUrlAttribute(): string
     {
-        return $this->avatar && file_exists(public_path('storage/' . $this->avatar))
-            ? asset('storage/' . $this->avatar)
-            : '';
+        $media = $this->getFirstMedia('avatars');
+
+        if ($media) {
+            return $media->getUrl();
+        }
+
+        if ($this->avatar && file_exists(public_path('storage/' . $this->avatar))) {
+            return asset('storage/' . $this->avatar);
+        }
+
+        if ($this->profile_photo && (Str::startsWith($this->profile_photo, 'http://') || Str::startsWith($this->profile_photo, 'https://'))) {
+            return $this->profile_photo;
+        }
+
+        if ($this->profile_photo && file_exists(public_path('storage/' . $this->profile_photo))) {
+            return asset('storage/' . $this->profile_photo);
+        }
+
+        return '';
+    }
+
+    public function getProfilePhotoUrlAttribute(): ?string
+    {
+        if ($this->profile_photo && (Str::startsWith($this->profile_photo, 'http://') || Str::startsWith($this->profile_photo, 'https://'))) {
+            return $this->profile_photo;
+        }
+
+        if ($this->profile_photo && file_exists(public_path('storage/' . $this->profile_photo))) {
+            return asset('storage/' . $this->profile_photo);
+        }
+
+        return null;
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('avatars')->singleFile();
     }
 
     public function getRoleAttribute($value): string

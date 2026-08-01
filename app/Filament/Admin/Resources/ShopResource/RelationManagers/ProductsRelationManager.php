@@ -46,9 +46,9 @@ class ProductsRelationManager extends BaseRelationManager
     public function table(Table $table): Table
     {
         return $table->columns([
-            Tables\Columns\ImageColumn::make('image')
+            Tables\Columns\SpatieMediaLibraryImageColumn::make('image')
+                ->collection('images')
                 ->label('Image')
-                ->disk('public')
                 ->circular()
                 ->height(60),
 

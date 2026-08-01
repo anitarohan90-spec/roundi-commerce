@@ -25,7 +25,7 @@
 
                     <!-- Image -->
                     <div class="aspect-[4/3] mb-6 rounded-lg overflow-hidden shadow-sm">
-                        <img src="{{ $selectedProduct->image ? Storage::url($selectedProduct->image) : Storage::url('images/fallback.png') }}"
+                        <img src="{{ $selectedProduct->image_url }}"
                             alt="{{ $selectedProduct->name }}" loading="lazy"
                             class="w-full h-48 md:h-64 object-cover hover:scale-105 transition-transform duration-500 ease-in-out">
                     </div>

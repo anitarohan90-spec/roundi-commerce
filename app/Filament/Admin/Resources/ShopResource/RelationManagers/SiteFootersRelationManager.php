@@ -25,9 +25,11 @@ class SiteFootersRelationManager extends BaseRelationManager
     public function table(Table $table): Table
     {
         return $table->columns([
-            Tables\Columns\ImageColumn::make('logo')
+            Tables\Columns\SpatieMediaLibraryImageColumn::make('logos')
+                    ->collection('logos')
                     ->label('Logo')
-                    ->circular(),
+                    ->circular()
+                    ->height(60),
 
                 Tables\Columns\TextColumn::make('link')
                     ->label('Logo Link')

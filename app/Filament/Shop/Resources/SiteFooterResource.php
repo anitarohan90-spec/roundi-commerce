@@ -57,9 +57,9 @@ class SiteFooterResource extends BaseResource
         return $table
             ->columns([
 
-                Tables\Columns\ImageColumn::make('logo')
+                Tables\Columns\SpatieMediaLibraryImageColumn::make('logos')
+                    ->collection('logos')
                     ->label('Logo')
-                    ->disk('public')
                     ->circular()
                     ->height(60),
 

@@ -7,7 +7,7 @@
     <meta property="og:title" content="{{ $shop->name }}">
     <meta property="og:description" content="{{ $shop->description ?? 'Shop the best products from ' . $shop->name }}">
     @if($shop->logo_url)
-        <meta property="og:image" content="{{ asset($shop->logo_url) }}">
+        <meta property="og:image" content="{{ $shop->logo_url }}">
     @endif
 @endsection
 

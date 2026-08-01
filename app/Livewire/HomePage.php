@@ -108,7 +108,6 @@ class HomePage extends Component
     {
         $this->categories = Category::query()
             ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id))
-            ->whereHas('products')
             ->get(['id', 'name', 'slug'])
             ->unique('slug')
             ->values();
@@ -118,7 +117,6 @@ class HomePage extends Component
     {
         $this->marqueeMessages = MarqueeMessage::query()
             ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id))
-            // ->latest()
             ->take(5)
             ->get();
     }
@@ -142,9 +140,8 @@ class HomePage extends Component
 
     public function render()
     {
-
         $query = Product::query()
-            ->with('category')
+            ->with(['category', 'media'])
             ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id));
 
         if (!empty($this->searchTerm)) {
@@ -196,19 +193,23 @@ class HomePage extends Component
                 if ($this->shop) {
                     $q->where('shop_id', $this->shop->id);
                 }
-                $q->select('id', 'category_id', 'name', 'unit_price', 'image');
+                $q->with(['media', 'category']);
             }])
-            ->get(['id', 'name', 'slug']);
+            ->get();
+
+        $directProducts = null;
+        if ($allProductsByCategory->isEmpty()) {
+            $directProducts = (clone $query)->latest('created_at')->paginate(12);
+        }
 
         return view('livewire.home-page', [
-            'products'              => null,
-            'allProductsByCategory' => $allProductsByCategory,
+            'products'              => $directProducts,
+            'allProductsByCategory' => $allProductsByCategory->isNotEmpty() ? $allProductsByCategory : null,
             'activeCategoryName'    => 'All Products',
             'background'            => $this->background,
             'header'                => $this->header,
             'footer'                => $this->footer,
             'marqueeMessages'       => $this->marqueeMessages,
-
         ]);
     }
 }

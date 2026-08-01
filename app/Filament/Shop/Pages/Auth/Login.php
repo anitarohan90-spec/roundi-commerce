@@ -11,11 +11,23 @@ class Login extends BaseLogin
         $panel = Filament::getCurrentPanel();
         $shop = Filament::getTenant();
 
-        if ($shop && $panel) {
-            return $panel->generateUrl('dashboard', tenant: $shop);
+        if (!$shop && auth()->check()) {
+            $user = auth()->user();
+
+            if ($user instanceof \App\Models\User) {
+                $shop = $user->getDefaultTenant($panel) ?? $user->ownedShop ?? $user->shops()->first();
+            }
         }
 
-        return $panel?->generateUrl('dashboard') ?? '/';
+        if ($shop && $panel) {
+            return $panel->getUrl($shop);
+        }
+
+        if ($panel) {
+            return $panel->getUrl();
+        }
+
+        return '/';
     }
 }
 

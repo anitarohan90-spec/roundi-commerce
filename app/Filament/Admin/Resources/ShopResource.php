@@ -51,11 +51,9 @@ class ShopResource extends BaseResource
                 ->label('Custom Settings (JSON)')
                 ->rows(5)
                 ->columnSpanFull(),
-            Forms\Components\FileUpload::make('logo')
-                ->disk('public')
+            Forms\Components\SpatieMediaLibraryFileUpload::make('logo')
+                ->collection('logos')
                 ->image()
-                ->directory('logos')
-                ->maxSize(512)
                 ->live(false)
                 ->disableLabel()
                 ->hint('Max 512KB')

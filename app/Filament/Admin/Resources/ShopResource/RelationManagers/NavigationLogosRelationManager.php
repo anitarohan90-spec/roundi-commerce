@@ -40,7 +40,11 @@ class NavigationLogosRelationManager extends BaseRelationManager
     public function table(Table $table): Table
     {
         return $table->columns([
-            Tables\Columns\ImageColumn::make('logo'),
+            Tables\Columns\SpatieMediaLibraryImageColumn::make('logos')
+                ->collection('logos')
+                ->label('Logo')
+                ->circular()
+                ->height(40),
             Tables\Columns\TextColumn::make('link'),
             Tables\Columns\TextColumn::make('created_at')->dateTime(),
         ])// 👇 Add these actions

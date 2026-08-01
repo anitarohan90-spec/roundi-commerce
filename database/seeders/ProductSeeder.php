@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Shop;
 use App\Models\Product;
 
@@ -36,7 +37,7 @@ class ProductSeeder extends Seeder
 
                     // Sync files directly to media collections during database seeding routines
                     if (!empty($p['image']) && !$product->hasMedia('images')) {
-                        $localPath = public_path($p['image']);
+                        $localPath = Storage::disk('public')->path(ltrim($p['image'], '/'));
                         if (file_exists($localPath)) {
                             $product->addMedia($localPath)->preservingOriginal()->toMediaCollection('images');
                         }

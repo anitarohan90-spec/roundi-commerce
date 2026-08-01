@@ -9,11 +9,9 @@
             @foreach($products as $product)
             <div class="bg-white rounded-lg shadow p-4 flex flex-col justify-between hover:shadow-lg transition">
                 <div>
-                    @if($product->image)
                     <img src="{{ $product->image_url }}"
                         alt="{{ $product->name }}"
                         class="w-full h-40 object-cover rounded mb-3">
-                    @endif
 
                     <h3 class="font-semibold text-lg">{{ $product->name }}</h3>
                     <p class="text-gray-600 text-sm mb-2">KES {{ number_format($product->price, 2) }}</p>

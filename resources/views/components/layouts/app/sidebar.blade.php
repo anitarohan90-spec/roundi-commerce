@@ -134,8 +134,8 @@
 
             @if ($user->avatar_url)
                 <img src="{{ $user->avatar_url }}" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
-            @elseif($user->profile_photo)
-                <img src="{{ asset('storage/' . $user->profile_photo) }}" alt="Avatar"
+            @elseif($user->profile_photo_url)
+                <img src="{{ $user->profile_photo_url }}" alt="Avatar"
                     class="w-10 h-10 rounded-full object-cover">
             @else
                 <div

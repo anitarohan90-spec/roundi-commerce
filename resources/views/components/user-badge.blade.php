@@ -2,7 +2,7 @@
 
 @if ($user)
     <flux:dropdown placement="top-start">
-        <flux:avatar :src="$user->profile_photo_url ?? null"
+        <flux:avatar :src="$user->avatar_url ?: $user->profile_photo_url"
             :alt="$user->name"
             initials="{{ strtoupper(substr($user->name, 0, 2)) }}"
             class="size-10 cursor-pointer" />

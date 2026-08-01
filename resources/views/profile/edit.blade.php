@@ -13,8 +13,8 @@
 
             @if($user->avatar_url)
                 <img src="{{ $user->avatar_url }}" class="w-16 h-16 rounded-full object-cover" alt="Avatar">
-            @elseif($user->profile_photo)
-                <img src="{{ asset('storage/' . $user->profile_photo) }}" class="w-16 h-16 rounded-full object-cover" alt="Avatar">
+            @elseif($user->profile_photo_url)
+                <img src="{{ $user->profile_photo_url }}" class="w-16 h-16 rounded-full object-cover" alt="Avatar">
             @else
                 <div class="w-16 h-16 flex items-center justify-center rounded-full text-white text-xl font-semibold {{ $user->avatarColor() }}">
                     {{ $user->initials() }}
