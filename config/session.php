@@ -21,10 +21,7 @@ return [
     |
     */
 
-    // 'driver' => env('SESSION_DRIVER', 'database'),
-
-    'driver' => env('SESSION_DRIVER', 'file'),
-'domain' => env('SESSION_DOMAIN', null),
+    'driver' => env('SESSION_DRIVER', 'database'),
 
 
     /*
@@ -163,7 +160,7 @@ return [
     |
     */
 
-    // 'domain' => env('SESSION_DOMAIN'),
+    'domain' => null,
 
     /*
     |--------------------------------------------------------------------------
@@ -176,7 +173,7 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    'secure' => env('SESSION_SECURE_COOKIE', false),
 
     /*
     |--------------------------------------------------------------------------

@@ -141,6 +141,7 @@ class HomePage extends Component
     public function render()
     {
         $query = Product::query()
+            ->withoutGlobalScopes()
             ->with(['category', 'media'])
             ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id));
 
@@ -151,6 +152,16 @@ class HomePage extends Component
                   ->orWhere('description', 'LIKE', $searchTerm)
             );
         }
+
+        // Query featured products live from database when admin toggles is_featured
+        $featuredProducts = Product::query()
+            ->withoutGlobalScopes()
+            ->with(['category', 'media'])
+            ->where('is_featured', true)
+            ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id))
+            ->latest('updated_at')
+            ->take(3)
+            ->get();
 
         if ($this->selectedCategory) {
             $products = $query
@@ -164,6 +175,7 @@ class HomePage extends Component
 
             return view('livewire.home-page', [
                 'products'              => $products,
+                'featuredProducts'      => $featuredProducts,
                 'allProductsByCategory' => null,
                 'activeCategoryName'    => $activeCategoryName,
                 'background'            => $this->background,
@@ -175,8 +187,10 @@ class HomePage extends Component
 
         // All categories with their products
         $allProductsByCategory = Category::query()
+            ->withoutGlobalScopes()
             ->when($this->shop, fn($q) => $q->where('shop_id', $this->shop->id))
             ->whereHas('products', function ($q) {
+                $q->withoutGlobalScopes();
                 if (!empty($this->searchTerm)) {
                     $q->where('name', 'LIKE', '%' . $this->searchTerm . '%')
                       ->orWhere('description', 'LIKE', '%' . $this->searchTerm . '%');
@@ -186,6 +200,7 @@ class HomePage extends Component
                 }
             })
             ->with(['products' => function ($q) {
+                $q->withoutGlobalScopes();
                 if (!empty($this->searchTerm)) {
                     $q->where('name', 'LIKE', '%' . $this->searchTerm . '%')
                       ->orWhere('description', 'LIKE', '%' . $this->searchTerm . '%');
@@ -204,6 +219,7 @@ class HomePage extends Component
 
         return view('livewire.home-page', [
             'products'              => $directProducts,
+            'featuredProducts'      => $featuredProducts,
             'allProductsByCategory' => $allProductsByCategory->isNotEmpty() ? $allProductsByCategory : null,
             'activeCategoryName'    => 'All Products',
             'background'            => $this->background,

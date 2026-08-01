@@ -22,11 +22,14 @@ public function run(): void
     Shop::all()->each(function ($shop) use ($defaultCategories) {
         foreach ($defaultCategories as $name) {
             $slug = Str::slug($name);
+            if ($slug === 'home-and-fashion') {
+                $slug = 'home-fashion';
+            }
             
             Category::updateOrCreate(
                 [
                     'shop_id' => $shop->id,
-                    'slug'    => $slug, // Match database unique constraint
+                    'slug'    => $slug, // Match database unique constraint & config key
                 ],
                 [
                     'name' => $name,
@@ -40,29 +43,5 @@ public function run(): void
 
 
 
-    // public function run(): void
-    // {
-    //     $defaultCategories = [
-    //         'Home & Fashion',
-    //         'Books',
-    //         'Sports',
-    //         'Electronics',
-    //     ];
-
-    //     Shop::all()->each(function ($shop) use ($defaultCategories) {
-    //         foreach ($defaultCategories as $name) {
-    //             $slug = Str::slug($name);
-
-    //             Category::updateOrCreate(
-    //                 [
-    //                     'shop_id' => $shop->id,
-    //                     'name'    => $name, // ✅ respects DB unique constraint
-    //                 ],
-    //                 [
-    //                     'slug' => $slug,   // ✅ ensures slug consistency
-    //                 ]
-    //             );
-    //         }
-    //     });
-    // }
+   
 }

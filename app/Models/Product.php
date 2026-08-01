@@ -75,6 +75,7 @@ class Product extends ShopModel implements HasMedia
      */
     public function getImageUrlAttribute(): ?string
     {
+        // 1. Try Spatie Media Library image
         $media = $this->relationLoaded('media') 
             ? $this->media->firstWhere('collection_name', 'images') 
             : $this->getFirstMedia('images');
@@ -83,16 +84,25 @@ class Product extends ShopModel implements HasMedia
             return $media->getUrl();
         }
 
-        if (!$this->image) {
-            return asset('images/default-product.png');
+        // 2. Legacy/Seeded image attribute check
+        if ($this->image) {
+            $imagePath = ltrim($this->image, '/');
+            
+            // Check if file exists in public disk storage
+            if (Storage::disk('public')->exists($imagePath)) {
+                return Storage::disk('public')->url($imagePath);
+            }
+
+            if (!str_starts_with($imagePath, 'products/') && Storage::disk('public')->exists('products/' . $imagePath)) {
+                return Storage::disk('public')->url('products/' . $imagePath);
+            }
+
+            // Fallback directly to public asset relative path
+            return asset('storage/' . $imagePath);
         }
 
-        $imagePath = $this->image;
-        if (!str_starts_with($imagePath, 'products/')) {
-            $imagePath = 'products/' . $imagePath;
-        }
-        
-        return Storage::disk('public')->url($imagePath);
+        // 3. Default fallback image
+        return asset('images/default-product.png');
     }
 
     public function registerMediaCollections(): void
