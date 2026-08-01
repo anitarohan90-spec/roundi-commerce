@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Models\Traits\BelongsToShop;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 use Spatie\MediaLibrary\HasMedia;
@@ -12,9 +11,10 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class SiteFooter extends ShopModel implements HasMedia
 {
-     use HasFactory, BelongsToShop, InteractsWithMedia;
+    use HasFactory, BelongsToShop, InteractsWithMedia;
+
     protected $fillable = [
-        'logo',
+        'logo', // Retained for fallback
         'link',
         'footer_text',
         'bg_color',
@@ -33,17 +33,11 @@ class SiteFooter extends ShopModel implements HasMedia
         return $this->logo ? Storage::url('footers/' . $this->logo) : null;
     }
 
-
     public function shop(): BelongsTo
     {
         return $this->belongsTo(Shop::class);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Media Library
-    |--------------------------------------------------------------------------
-    */
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('logos')

@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\Sluggable\HasSlug;
@@ -17,6 +17,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 class Shop extends Model implements HasMedia
 {
     use HasFactory, HasSlug, InteractsWithMedia;
+
     protected $fillable = [
         'name',
         'slug',
@@ -26,7 +27,7 @@ class Shop extends Model implements HasMedia
         'domain',
         'address',
         'phone',
-        'logo',
+        'logo', // Retained for legacy data fallback
         'is_active',
         'expires_at',
     ];
@@ -36,12 +37,6 @@ class Shop extends Model implements HasMedia
         'expires_at' => 'datetime',
     ];
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | Slug Configuration
-    |--------------------------------------------------------------------------
-    */
     public function getSlugOptions(): SlugOptions
     {
         return SlugOptions::create()
@@ -50,17 +45,10 @@ class Shop extends Model implements HasMedia
             ->doNotGenerateSlugsOnUpdate();
     }
 
-
     public function getTenantKeyName(): string
     {
         return 'slug'; // used in ->tenant(Shop::class, 'slug') in panel provider
     }
-
-
-    /**
-     * Get the route key for the model.
-     */
-    
 
     public function owner()
     {
@@ -72,56 +60,20 @@ class Shop extends Model implements HasMedia
         return $this->belongsToMany(User::class);
     }
 
-
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
     }
 
-
     public function header()
     {
-        return $this->hasOne(\App\Models\Header::class);
+        return $this->hasOne(Header::class);
     }
 
     public function backgroundColor()
     {
-        return $this->hasOne(\App\Models\BackgroundColor::class);
+        return $this->hasOne(BackgroundColor::class);
     }
-
-
-
-    /**
-     * This method is required by the HasTenancy interface.
-     * It returns the menu items for the tenant switcher.
-     */
-    public function getTenantMenuItemsList(): Collection // [!changed] Add the ": Collection" return type
-    {
-        return collect([
-            // Add any tenant-specific menu items here if needed
-        ]);
-    }
-
-    public function getTenantName(): string
-    {
-        return $this->name;
-    }
-
-    /**
-     * This method is required by the HasTenancy interface.
-     * It returns the menu items for the tenant switcher.
-     */
-    public function getTenantMenuItems(): Collection
-    {
-        return collect([
-            // Add any tenant-specific menu items here if needed
-        ]);
-    }
-
-    /**
-     * Define the relationship back to the users.
-     */
-
 
     public function categories(): HasMany
     {
@@ -183,6 +135,31 @@ class Shop extends Model implements HasMedia
         return $this->hasMany(SiteFooter::class);
     }
 
+    /**
+     * Required by HasTenancy interface: returns menu items for tenant switcher.
+     */
+    public function getTenantMenuItemsList(): Collection 
+    {
+        return collect([
+            // Add any tenant-specific menu items here if needed
+        ]);
+    }
+
+    public function getTenantName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * Required by HasTenancy interface: returns menu items for tenant switcher.
+     */
+    public function getTenantMenuItems(): Collection
+    {
+        return collect([
+            // Add any tenant-specific menu items here if needed
+        ]);
+    }
+
     public function isExpiringSoon(int $days = 3): bool
     {
         return $this->expires_at !== null
@@ -190,12 +167,10 @@ class Shop extends Model implements HasMedia
             && $this->expires_at->diffInDays(now()) <= $days;
     }
 
-
     public function isExpired(): bool
     {
         return $this->expires_at !== null && $this->expires_at->isPast();
     }
-
 
     protected static function booted()
     {
@@ -206,9 +181,8 @@ class Shop extends Model implements HasMedia
                 $shop->slug = Str::slug($shop->name);
             }
         });
-
-        // ✅ Removed static::created() hook - ShopObserver handles category/product creation
-        // This prevents duplicate category creation and conflicts with the observer
+        
+        // ShopObserver handles category/product creation to prevent conflicts
     }
 
     public function getRouteKeyName(): string
@@ -219,18 +193,11 @@ class Shop extends Model implements HasMedia
     /**
      * 🌐 Helper to get the public storefront URL of the shop.
      */
-    /**
-     * Get the public-facing URL for the shop.
-     */
     public function publicUrl(): string
     {
-        // Fixed: Use correct route name from our refactored routes
         return route('tenant.shop.show', ['tenant' => $this->slug]);
     }
 
-    /**
-     * Accessor for the logo URL.
-     */
     public function getLogoUrlAttribute(): ?string
     {
         $media = $this->getFirstMedia('logos');
@@ -243,11 +210,6 @@ class Shop extends Model implements HasMedia
         return $this->logo ? Storage::url('logos/' . $this->logo) : null;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Media Library
-    |--------------------------------------------------------------------------
-    */
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('logos')

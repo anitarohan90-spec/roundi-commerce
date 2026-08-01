@@ -111,4 +111,3 @@ class Product extends ShopModel implements HasMedia
             ->singleFile();
     }
 }
-
